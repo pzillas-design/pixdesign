@@ -47,8 +47,6 @@
 
     /* Bilder kommen ruhig von unten */
     $$('[data-kommt]').forEach((e, i) => rein(e, (p) => { const q = 1 - Math.pow(1 - p, 3); e.style.transform = q < 1 ? `translate3d(0,${(1 - q) * 48}px,0)` : ''; e.style.opacity = q; }, .3));
-    /* Trenner: die Linie zieht nach rechts, die Form dockt am Rand an */
-    $$('[data-trenner]').forEach((e) => { const l = $('span', e), f = $('svg', e); rein(e, (p) => { const q = mag(p); l.style.transform = q < 1 ? `scaleX(${q})` : ''; f.style.transform = q < 1 ? `translate3d(${(q - 1) * l.offsetWidth}px,0,0)` : ''; }, .5, .05); });
 
     /* Video: ein Pfeil schneidet zur nächsten Szene */
     {
@@ -166,7 +164,7 @@
     l.animate([{ transform: 'translateX(-60%)', opacity: 0 }, { transform: 'none', opacity: 1 }], m); r.animate([{ transform: 'translateX(60%)', opacity: 0 }, { transform: 'none', opacity: 1 }], m);
   };
   /* Sprungziel. Bei stehenden Szenen dorthin, wo die Überschrift schon angedockt ist. */
-  const platz = (n) => { const e = n && n !== 'start' && document.getElementById(n); if (!e) return 0; const q = e.getBoundingClientRect(); return q.top + scrollY + (e.classList.contains('trenner') || n === 'ki' ? parseFloat(getComputedStyle(e).paddingTop) - 130 : 0); };
+  const platz = (n) => { const e = n && n !== 'start' && document.getElementById(n); if (!e) return 0; const q = e.getBoundingClientRect(); return q.top + scrollY + (e.classList.contains('abstand') || n === 'ki' ? Math.max(0, parseFloat(getComputedStyle(e).paddingTop) - 130) : 0); };
   let offen = 'start';
   const setze = (n, anker) => {
     offen = n; for (const k in seiten) seiten[k].hidden = k !== n;

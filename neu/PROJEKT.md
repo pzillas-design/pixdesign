@@ -24,7 +24,8 @@ Michael schreibt kurz und auf Deutsch, ist UX-Designer und kein Programmierer. A
 - Schrift: Google Sans Flex (variabel), liegt in `site/font/`, wird nicht von Google geladen. Überschriften meist ganz breit, der Breiteneffekt nur selten.
 - Schwarz ist immer die Grundfarbe. Farbe nur als Akzent, keine vollen Farbflächen: Foto Blau `#1400ff`, Video Rot `#ff0000`, Design Grün `#80ff00`.
 - Ruhig bleiben: ein Effekt pro Bildschirm, je Bereich nur seine eine Akzentfarbe, viel Schwarz.
-- Zwischen den Bereichen steht immer ein Trenner: Name links, feine Linie, kleine Form in der Akzentfarbe rechts.
+- Bereiche nur durch viel Schwarz trennen, keine Linien oder Trenner (ausprobiert und verworfen).
+- Startfilm: keine roten Pfeilecken als Übergang, das Bild öffnet sich als Spalt in der Mitte.
 - Viel Luft nach oben und unten, seitlich bis an die Ränder.
 - Bewegung „Magnet“: wird zum Ende schneller und dockt an. Ab und zu leichtes 3D, abhängig vom Scrollen.
 - Menü: Design, Fotos, Videos, Kontakt. 17 px, normale Schreibweise. Inaktiv wie der Satz „Ich bin Michael“ (Breite 100, Stärke 500), bei Hover und aktiv breit und fett, sehr schnelle Animation (0,12 s).
