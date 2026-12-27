@@ -1,0 +1,41 @@
+# pzillas.com – neue Webseite
+
+Neubau der Webseite von Michael Pzillas mit dem PIX-Logo. Der PIX-KI-Chat (`main`, pixdesign.me) ist geparkt und bleibt unberührt.
+
+## Weiterarbeiten
+1. Zweig `pzillas-neu` öffnen. Die Webseite liegt in `neu/site/`, reines HTML, CSS und JavaScript, kein Build nötig.
+2. Ändern, dann `python3 neu/test/pruefen.py` laufen lassen und die Bilder in `neu/test/bilder/` ansehen.
+3. Zweig pushen. Vercel (Projekt `pixdesign`) baut daraus eine Vorschau.
+4. **Nicht nach `main` mergen**, solange Michael das nicht ausdrücklich will: `main` ist live auf pixdesign.me.
+
+Michael schreibt kurz und auf Deutsch, ist UX-Designer und kein Programmierer. Antworten kurz halten, Ergebnisse als Bild oder Link zeigen.
+
+## Ordner
+- `site/index.html`: alle Seiten in einer Datei (`start`, `#fotografie`, `#filme`), dazu die Styles
+- `site/scroll.js`: Seitenwechsel, Scroll-Szenen (`rein` = beim Hereinkommen, `fest` = stehende Bühne), Ease-Kurve `mag()`, Player
+- `site/film.js`: 15-Sekunden-Startfilm auf Canvas
+- `site/img/`: Bilder und kurzer BZM-Clip ohne Ton
+- `canvas/`: Kopie der Entwürfe aus Claude Design (Startseiten A/B/C, Film, Standbilder)
+- `test/`: Prüfskript
+- Weitere Fotos: `public/media/` im selben Repo
+
+## Gestaltung
+- Schrift: Google Sans Flex (variabel). Überschriften meist ganz breit, der Breiteneffekt nur selten.
+- Schwarz ist immer die Grundfarbe. Farbe nur als Akzent, keine vollen Farbflächen: Foto Blau `#1400ff`, Video Rot `#ff0000`, Web Grün `#80ff00`, „Für dich gebaut“ alle drei.
+- Viel Luft nach oben und unten, seitlich bis an die Ränder.
+- Bewegung „Magnet“: wird zum Ende schneller und dockt an. Ab und zu leichtes 3D, abhängig vom Scrollen.
+- Menü: inaktiv schmal und leicht, bei Hover und aktiv breit und fett, gleiche Schriftgröße.
+- Film: Text klein und einzeilig, Wichtiges in der Mitte. Slogan „Bright shots. Smooth cuts. Crispy pixels.“ endet ganz breit, drei RGB-Pixel als Punkt, kein Logo am Ende, kein springender Punkt.
+
+## Videos
+- BZM-Thiel: https://www.youtube.com/watch?v=Z-kWDh_jrPg
+- Endstation Teneriffa: https://www.youtube.com/watch?v=2CHtMHNRb48
+- Augmented Spaces: https://vimeo.com/636544067
+- Telroth: noch kein öffentlicher Link
+
+Der Player öffnet auf der eigenen Domain und in der Vercel-Vorschau direkt auf der Seite, in der Claude-Vorschau den Link.
+
+## Als Nächstes
+- Unterseite UX/UI mit expose.ae als Hauptprojekt
+- Telroth-Film einbinden
+- Vor dem Livegang: Impressum und Datenschutz auf die neue Seite holen, Projektlinks prüfen, die noch auf die alte Seite zeigen, dann pzillas.com auf Vercel umstellen

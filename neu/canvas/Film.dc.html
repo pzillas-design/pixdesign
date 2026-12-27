@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>PIX Film, 15 Sekunden</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Anybody:wdth,wght@50..150,100..900&family=Google+Sans+Flex:wght@300..700&family=Jersey+10&family=Space+Mono:wght@400;700&family=Unbounded:wght@400..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; aspect-ratio: 2 / 1; background: #000; overflow: hidden">
+<canvas ref="{{ cv }}" role="img" aria-label="Animation: Bright shots. Smooth cuts. Crispy pixels." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<img ref="{{ i0 }}" src="/_blob/f7e4e889de2b5a48bfc81b46b215b160" alt="" style="position: absolute; width: 1px; height: 1px; opacity: 0">
+<img ref="{{ i1 }}" src="/_blob/a2d553fd69c9602f5a82a7c89a34d582" alt="" style="position: absolute; width: 1px; height: 1px; opacity: 0">
+<img ref="{{ i2 }}" src="/_blob/3252a3523a333fb3c079e9fec43aa75d" alt="" style="position: absolute; width: 1px; height: 1px; opacity: 0">
+<img ref="{{ i3 }}" src="/_blob/ace17f1a6a0ae3c8f77c09de6f268270" alt="" style="position: absolute; width: 1px; height: 1px; opacity: 0">
+<button type="button" onClick="{{ toggle }}" aria-label="{{ label }}" style="position: absolute; right: 2.5%; bottom: 6%; width: 6.5%; min-width: 44px; aspect-ratio: 1; box-sizing: border-box; padding: 0; border: 0; border-radius: 0; background: transparent; color: {{ farbe }}; mix-blend-mode: {{ misch }}; cursor: pointer; display: {{ knopf }}; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="-1 -1 20 20" fill="currentColor" aria-hidden="true"><path d="{{ icon }}"></path></svg></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"still":{"editor":null},"family":{"editor":"enum","default":"Anybody","options":["Anybody","Unbounded","Anton","Jersey 10","Space Mono"]},"weight":{"editor":"enum","default":"900","options":["400","700","900"]},"start":{"editor":"range","default":0,"min":0,"max":14.9,"step":0.1,"unit":"s"},"$preview":{"width":1440,"height":720}}'>
+const R = '#ff0000', G = '#80ff00', B = '#1400ff', K = '#000', Wt = '#fff';
+const cl = (x) => Math.max(0, Math.min(1, x));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const io = (p) => (p < .5 ? 8 * p * p * p * p : 1 - Math.pow(-2 * p + 2, 4) / 2);
+const mix = (a, b, p) => a + (b - a) * p;
+const feder = (s) => (s <= 0 ? 0 : 1 - Math.exp(-8 * s) * Math.cos(15 * s));
+const fall = (s) => {
+  if (s <= 0) return 1;
+  const a = [.28, .26, .18, .1], h = [1, .42, .16, .05];
+  if (s < a[0]) return 1 - (s / a[0]) * (s / a[0]);
+  s -= a[0];
+  for (let k = 1; k < 4; k++) { if (s < a[k]) { const p = s / a[k]; return h[k] * 4 * p * (1 - p); } s -= a[k]; }
+  return 0;
+};
+const CUT = [0, 1.75, 5, 8.25, 9.5, 11.5, 15];
+const TR = .5, END = 15;
+const ST = ['ultra-condensed', 'extra-condensed', 'condensed', 'semi-condensed', 'normal', 'semi-expanded', 'expanded', 'extra-expanded'];
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { on: true, done: false };
+    this.im = [];
+    this.fit = {};
+    this.set = [0, 1, 2, 3].map((n) => (e) => { if (e) this.im[n] = e; });
+    this.setCv = (e) => { if (e) this.c = e; };
+    this.toggle = () => {
+      if (this.state.done) { this.pos = 0; this.setState({ on: true, done: false }); this.play(true); return; }
+      const on = !this.state.on;
+      this.setState({ on });
+      this.play(on);
+    };
+  }
+
+  componentDidMount() {
+    this.pos = Number(this.props.start) || 0;
+    this.off = document.createElement('canvas');
+    this.vis = true;
+    this.mq = matchMedia('(prefers-reduced-motion: reduce)');
+    this.onMq = () => {
+      if (this.steht()) return;
+      if (this.mq.matches) { this.pos = END; this.setState({ on: false, done: true }); this.play(false); }
+      else if (!this.state.done) { this.setState({ on: true }); this.play(true); }
+    };
+    this.mq.addEventListener('change', this.onMq);
+    this.ro = new ResizeObserver(() => this.draw());
+    this.ro.observe(this.c);
+    this.io = new IntersectionObserver((e) => { this.vis = e[0].isIntersecting; });
+    this.io.observe(this.c);
+    try { document.fonts.load(this.font(80), 'BRIGHT').then(() => { this.fit = {}; this.draw(); }); } catch (e) {}
+    this.neu = () => { this.fit = {}; this.draw(); };
+    document.fonts.addEventListener('loadingdone', this.neu);
+    this.im.forEach((m) => { if (!m.complete) m.addEventListener('load', () => this.draw()); });
+    if (this.steht()) { this.pos = Number(this.props.still); this.setState({ on: false }); this.draw(); return; }
+    this.onMq();
+  }
+
+  steht() { return this.props.still !== undefined && this.props.still !== null && this.props.still !== ''; }
+
+  componentWillUnmount() {
+    document.fonts.removeEventListener('loadingdone', this.neu);
+    cancelAnimationFrame(this.raf);
+    this.ro.disconnect(); this.io.disconnect();
+    this.mq.removeEventListener('change', this.onMq);
+  }
+
+  play(on) {
+    cancelAnimationFrame(this.raf);
+    this.draw();
+    if (!on) return;
+    let last = performance.now();
+    const step = (n) => {
+      const d = Math.min(.1, (n - last) / 1000);
+      last = n;
+      if (this.vis) { this.pos = Math.min(END, this.pos + d); this.draw(); }
+      if (this.pos >= END) { this.setState({ on: false, done: true }); return; }
+      this.raf = requestAnimationFrame(step);
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+
+  font(px, st) { return (st ? st + ' ' : '') + (this.props.weight || '900') + ' ' + px + 'px "' + (this.props.family || 'Anybody') + '", "Arial Black", sans-serif'; }
+
+  marke(x) {
+    x.save();
+    x.font = this.font(100, 'ultra-condensed');
+    const a = x.measureText('MRS').width;
+    x.font = this.font(100, 'extra-expanded');
+    const b = x.measureText('MRS').width;
+    x.restore();
+    return Math.round(a) + '-' + Math.round(b);
+  }
+
+  draw() {
+    const c = this.c;
+    if (!c || !this.off) return;
+    const cw = c.clientWidth, ch = c.clientHeight;
+    if (!cw || !ch) return;
+    const q = Math.min(window.devicePixelRatio || 1, 1.5, 1920 / cw);
+    const w = Math.round(cw * q), h = Math.round(ch * q);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    this.W = w; this.H = h;
+    const x = c.getContext('2d'), t = this.pos;
+    let i = 0;
+    while (i < 5 && t >= CUT[i + 1]) i++;
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    this.scene(x, i, t - CUT[i] + (i ? TR : 0));
+    const p = seg(t, CUT[i + 1] - TR, CUT[i + 1]);
+    if (i < 5 && p > 0) {
+      x.save();
+      x.beginPath();
+      this.mask(x, i, io(p));
+      x.clip();
+      this.scene(x, i + 1, t - CUT[i + 1] + TR);
+      x.restore();
+    }
+  }
+
+  mask(x, i, p) {
+    const { W, H } = this;
+    if (i === 0) x.arc(this.bx || W, this.by || H, p * Math.hypot(W, H) * 1.05, 0, 7);
+    else if (i === 1) {
+      const e = mix(-H / 2, W, p);
+      x.moveTo(-1, 0); x.lineTo(e, 0); x.lineTo(e + H / 2, H / 2); x.lineTo(e, H); x.lineTo(-1, H); x.closePath();
+    } else if (i === 2) {
+      const n = 10, s = W / n;
+      for (let k = 0; k < n; k++) { const h = cl(p * 1.6 - Math.abs(k - 4.5) / 4.5 * .6); if (h > .004) x.rect(Math.floor(k * s), k % 2 ? 0 : H * (1 - h), Math.ceil(s) + 1, H * h); }
+    } else if (i === 3) x.arc(W / 2, H / 2, p * Math.hypot(W, H) / 2 * 1.02, 0, 7);
+    else {
+      const s = H / 8, n = Math.ceil(W / s);
+      for (let a = 0; a < n; a++) for (let b = 0; b < 8; b++) {
+        const z = Math.sin(a * 127.1 + b * 311.7) * 43758.5453, d = (z - Math.floor(z)) * .5 + Math.hypot(a - n / 2, b - 4) / n * .8;
+        if (p * 1.05 > d) x.rect(Math.floor(a * s), Math.floor(b * s), Math.ceil(s) + 1, Math.ceil(s) + 1);
+      }
+    }
+  }
+
+  scene(x, i, t) { [this.auftakt, this.shots, this.cuts, this.welle, this.mensch, this.pixels][i].call(this, x, t); }
+
+  bg(x, c) { x.fillStyle = c; x.fillRect(0, 0, this.W, this.H); }
+
+  pic(x, n, z, dx) {
+    const m = this.im[n], { W, H } = this;
+    if (!m || !m.complete || !m.naturalWidth) { x.fillStyle = '#222'; x.fillRect(0, 0, W, H); return; }
+    const s = Math.max(W / m.naturalWidth, H / m.naturalHeight) * z, a = m.naturalWidth * s, b = m.naturalHeight * s;
+    x.drawImage(m, (W - a) / 2 + (dx || 0) * (a - W) / 2, (H - b) / 2, a, b);
+  }
+
+  messen(x, word) {
+    const v = (this.props.family || 'Anybody') === 'Anybody', key = word + this.marke(x);
+    if (this.fit[key]) return this.fit[key];
+    const st = v ? ST : [''];
+    x.save();
+    const w = st.map((k) => { x.font = this.font(200, k); return x.measureText(word).width; });
+    const cap = x.measureText('E').actualBoundingBoxAscent;
+    x.restore();
+    return (this.fit[key] = { v, st, w, cap });
+  }
+
+  zeile(x, word, left, base, wide, cap, right) {
+    const z = this.messen(x, word);
+    let f = cap / z.cap, k = 0, sx = 1;
+    if (z.v) {
+      z.w.forEach((a, n) => { if (Math.abs(a * f - wide) < Math.abs(z.w[k] * f - wide)) k = n; });
+      sx = wide / (z.w[k] * f);
+      if (sx < .82) { f *= sx / .82; sx = .82; }
+      sx = Math.min(sx, 1.2);
+    } else f = Math.min(f, wide / z.w[0]);
+    const w = z.w[k] * f * sx;
+    x.save();
+    x.translate(right ? left + wide - w : left, base);
+    x.scale(sx, 1);
+    x.font = this.font(200 * f, z.st[k]);
+    x.textBaseline = 'alphabetic';
+    x.textAlign = 'left';
+    x.fillText(word, 0, 0);
+    x.restore();
+  }
+
+  wippe(t, takte) {
+    let r = takte[0][1];
+    for (let k = 1; k < takte.length; k++) {
+      const s = t - takte[k][0];
+      if (s <= 0) break;
+      r = mix(r, takte[k][1], feder(s));
+    }
+    return cl(r);
+  }
+
+  paar(x, o, t, takte, farbe) {
+    const { W, H } = this, m = W * .025, gap = H * .05, raum = H - 2 * H * .06 - gap;
+    const r = this.wippe(t, takte), h1 = raum * r, h2 = raum - h1;
+    const e1 = feder(t - .12), e2 = feder(t - .37), d = H * .13;
+    x.fillStyle = farbe;
+    this.zeile(x, o[0], m, H * .06 + h1 - (1 - e1) * H, W - 2 * m, h1, false);
+    this.zeile(x, o[1], m, H * .94 + (1 - e2) * H, W - 2 * m - d * 1.25, h2, true);
+  }
+
+  punkt(x, s, farbe, eckig) {
+    const { W, H } = this, d = H * .13, m = W * .025, y = H * .94 - d - fall(s) * H * 1.0;
+    if (s <= 0) return;
+    x.fillStyle = farbe;
+    if (eckig) x.fillRect(W - m - d, y, d, d);
+    else { x.beginPath(); x.arc(W - m - d / 2, y + d / 2, d / 2, 0, 7); x.fill(); }
+  }
+
+  innen(x, o, t, takte, n, z, dx) {
+    const { W, H } = this, q = this.off;
+    if (q.width !== W || q.height !== H) { q.width = W; q.height = H; }
+    const y = q.getContext('2d');
+    y.globalCompositeOperation = 'source-over';
+    y.clearRect(0, 0, W, H);
+    this.paar(y, o, t, takte, K);
+    y.globalCompositeOperation = 'source-in';
+    this.pic(y, n, z, dx);
+    x.drawImage(q, 0, 0);
+  }
+
+  tile(x, k, u, v, s, turn, gx, gy) {
+    x.save();
+    x.translate(u + s / 2, v + s);
+    x.scale(gx, gy);
+    x.translate(0, -s / 2);
+    x.rotate(turn * Math.PI / 2);
+    x.translate(-s / 2, -s / 2);
+    const o = .6, f = (c) => { x.fillStyle = c; x.fillRect(-o, -o, s + 2 * o, s + 2 * o); };
+    const kreis = (c, r) => { x.fillStyle = c; x.beginPath(); x.arc(s / 2, s / 2, r, 0, 7); x.fill(); };
+    if (k === 0) { f(R); kreis(K, s / 2); }
+    if (k === 1) {
+      f(G); x.fillStyle = K; x.beginPath();
+      for (const a of [0, s / 2]) { x.moveTo(a, 0); x.lineTo(a + s / 2, s / 2); x.lineTo(a, s); x.closePath(); }
+      x.fill();
+    }
+    if (k === 2) { x.fillStyle = B; x.fillRect(-o, -o, s / 4 + o, s + 2 * o); x.fillRect(s / 2, -o, s / 4, s + 2 * o); }
+    if (k === 4) { f(R); kreis(Wt, s / 4); }
+    if (k === 5) { f(B); kreis(K, s / 2); }
+    if (k === 6) { f(B); x.fillStyle = Wt; x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, s, 0, Math.PI / 2); x.fill(); }
+    x.restore();
+  }
+
+  auftakt(x, t) {
+    const { W, H } = this, n = 5, s = W / n, hop = .25, r = H * .085;
+    this.bg(x, K);
+    const set = [6, 2, 0, 5, 1, 6, 5, 4, 2, 0], rows = Math.ceil(H / s);
+    for (let a = 0; a < n; a++) for (let b = 0; b < rows; b++) {
+      const g = t - (a + 1) * hop + .02 - (rows - 1 - b) * .07;
+      if (g <= 0) continue;
+      const e = feder(g), turn = feder(t - 1.5 - a * .03) * (b % 2 ? 1 : -1);
+      this.tile(x, set[(a * 2 + b * 5) % 10], a * s, H - (rows - b) * s, s, turn, mix(1.25, 1, e), Math.max(.001, e));
+    }
+    const p = t / hop, k = Math.min(n, Math.floor(p)), f = Math.min(1, p - k);
+    const bx = k >= n ? W - s / 2 : (k - .5 + f) * s, sprung = k >= n ? .3 * Math.exp(-(t - n * hop) * 3) * Math.abs(Math.cos((t - n * hop) * 9)) : 4 * f * (1 - f) * .72;
+    const by = H - r - sprung * H, druck = k >= n ? 0 : Math.max(0, 1 - Math.min(f, 1 - f) * 9) * .35;
+    this.bx = bx; this.by = by;
+    x.fillStyle = Wt;
+    x.beginPath(); x.ellipse(bx, by + druck * r, r * (1 + druck), r * (1 - druck), 0, 0, 7); x.fill();
+  }
+
+  shots(x, t) {
+    const { W, H } = this, D = Math.hypot(W, H) / 2, o = ['BRIGHT', 'SHOTS'];
+    const takte = [[0, .5], [.75, .32], [1.25, .68], [2.75, .34], [3.25, .5]];
+    this.bg(x, R);
+    if (t < 2.4) this.paar(x, o, t, takte, K); else this.innen(x, o, t, takte, 0, 1.08, 0);
+    this.punkt(x, t - .75, Wt, false);
+    const auf = feder(t - 1.6), zu = io(seg(t, 2.5, 2.8)), rad = Math.max(0, auf * (1 - zu)) * D * 1.15;
+    if (t > 1.6 && rad > 1) {
+      x.save(); x.beginPath(); x.arc(W / 2, H / 2, rad, 0, 7); x.clip();
+      this.pic(x, 0, 1.12 - (t - 1.6) * .04, 0);
+      const s = feder(t - 2.05);
+      if (s > 0) {
+        x.beginPath(); x.arc(0, H / 2, s * W * .56, 0, 7); x.moveTo(W + s * W * .56, H / 2); x.arc(W, H / 2, s * W * .56, 0, 7);
+        x.clip(); this.pic(x, 1, 1.14 - (t - 2.05) * .04, 0);
+      }
+      x.restore();
+    }
+  }
+
+  cuts(x, t) {
+    const { W, H } = this, o = ['SMOOTH', 'CUTS'];
+    const takte = [[0, .5], [.75, .66], [1.25, .34], [2.9, .62], [3.3, .46]];
+    this.bg(x, B);
+    const c = Math.sin(Math.PI * io(seg(t, 1.0, 1.5))) * W * .09, n = 4;
+    for (let k = 0; k < n; k++) {
+      x.save(); x.beginPath(); x.rect(0, Math.floor(k * H / n), W, Math.ceil(H / n) + 1); x.clip();
+      x.translate(k % 2 ? c : -c, 0);
+      this.paar(x, o, t, takte, Wt);
+      x.restore();
+      if (c < 1) { this.paar(x, o, t, takte, Wt); break; }
+    }
+    this.punkt(x, t - .75, R, false);
+    const auf = io(seg(t, 1.5, 2.1)), zu = io(seg(t, 2.6, 3.1));
+    if (auf <= .02 || zu >= .996) return;
+    const m = 4, step = W / m + H / 8;
+    const pfeile = (mehr) => {
+      x.beginPath();
+      for (let k = -2; k <= m; k++) {
+        const u0 = k * step + zu * step, u1 = k * step + auf * step + (auf > .99 ? 2 : 0) + mehr;
+        x.moveTo(u0, 0); x.lineTo(u1, 0); x.lineTo(u1 + H / 2, H / 2); x.lineTo(u1, H); x.lineTo(u0, H); x.lineTo(u0 + H / 2, H / 2); x.closePath();
+      }
+    };
+    if (auf < .99) { x.fillStyle = G; pfeile(H * .07 * Math.sin(Math.PI * auf)); x.fill(); }
+    x.save();
+    if (auf > .99 && zu < .004) { x.beginPath(); x.rect(0, 0, W, H); } else pfeile(0);
+    x.clip();
+    this.pic(x, 2, 1.25, mix(-.8, .8, seg(t, 1.5, 3.1)));
+    x.restore();
+  }
+
+  welle(x, t) {
+    const { W, H } = this, n = 21, s = W / n;
+    this.bg(x, K);
+    const schlag = Math.exp(-((t + .001) % .25) * 7);
+    for (let k = 0; k < n; k++) {
+      const a = Math.abs(Math.sin(k * 1.7 + Math.floor(t / .25) * 2.3)), h = H * (.1 + a * mix(.3, .8, schlag)) * Math.max(0, feder(t - .08 - Math.abs(k - 10) * .015));
+      x.fillStyle = k % 7 === 3 ? G : k % 3 === 1 ? R : B;
+      x.fillRect(k * s + s * .17, (H - h) / 2, s * .66, h);
+    }
+  }
+
+  person(x, u, v, s) {
+    x.beginPath();
+    x.arc(u, v - s * .3, s * .2, 0, 7);
+    x.moveTo(u + s * .38, v + s * .38);
+    x.arc(u, v + s * .38, s * .38, 0, Math.PI, true);
+    x.closePath();
+    x.fill();
+  }
+
+  mensch(x, t) {
+    const { W, H } = this, u = W / 2, v = H / 2;
+    this.bg(x, K);
+    const weg = io(seg(t, 1.75, 2.15)), puls = 1 + .06 * Math.exp(-Math.max(0, t - 1.0) * 6) * Math.cos((t - 1.0) * 18) * (t > 1 ? 1 : 0);
+    x.save();
+    x.globalCompositeOperation = 'lighter';
+    [R, G, B].forEach((c, k) => {
+      const p = feder(t - .3 - k * .16), a = -Math.PI / 2 - k * Math.PI * 2 / 3, d = mix(W * .75, H * .155, p);
+      x.fillStyle = c;
+      x.beginPath(); x.arc(u + Math.cos(a) * d, v + H * .03 + Math.sin(a) * d, H * .32 * puls * (1 + weg * 2.5), 0, 7); x.fill();
+    });
+    x.restore();
+    const g = Math.max(0, feder(t - 1.0));
+    x.fillStyle = K;
+    if (g > .01) this.person(x, u, v + H * .045, H * mix(.3, .8, weg) * g);
+  }
+
+  pixels(x, t) {
+    const { W, H } = this, o = ['CRISPY', 'PIXELS'];
+    const takte = [[0, .5], [.75, .34], [1.25, .66], [1.75, .36], [2.5, .48]];
+    this.bg(x, B);
+    const grob = t < .8 ? H / 9 : t < 1.05 ? H / 15 : t < 1.3 ? H / 26 : t < 1.55 ? H / 48 : 0;
+    if (grob) {
+      const q = this.off, a = Math.ceil(W / grob), b = Math.ceil(H / grob);
+      if (q.width !== a || q.height !== b) { q.width = a; q.height = b; }
+      const y = q.getContext('2d');
+      y.setTransform(1, 0, 0, 1, 0, 0);
+      y.globalCompositeOperation = 'source-over';
+      y.clearRect(0, 0, a, b);
+      y.setTransform(1 / grob, 0, 0, 1 / grob, 0, 0);
+      this.paar(y, o, t, takte, Wt);
+      y.setTransform(1, 0, 0, 1, 0, 0);
+      x.imageSmoothingEnabled = false;
+      x.drawImage(q, 0, 0, a * grob, b * grob);
+      x.imageSmoothingEnabled = true;
+    } else if (t > 1.75 && t < 2.5) {
+      this.bg(x, K);
+      this.innen(x, o, t, takte, 3, 1.05, 0);
+    } else this.paar(x, o, t, takte, Wt);
+    this.punkt(x, t - 2.5, G, true);
+  }
+
+  renderVals() {
+    const { on, done } = this.state;
+    return {
+      cv: this.setCv, i0: this.set[0], i1: this.set[1], i2: this.set[2], i3: this.set[3],
+      toggle: this.toggle, knopf: this.steht() ? 'none' : 'flex',
+      farbe: done ? '#000' : '#fff', misch: done ? 'normal' : 'difference',
+      label: done ? 'Animation noch einmal abspielen' : on ? 'Animation anhalten' : 'Animation abspielen',
+      icon: done ? 'M9 2a7 7 0 1 0 7 7h-2.6A4.4 4.4 0 1 1 9 4.6V8l5-4.6L9-1z' : on ? 'M3 1h4v16H3zM11 1h4v16h-4z' : 'M3 1 17 9 3 17z'
+    };
+  }
+}
+</script>
+</body>
+</html>

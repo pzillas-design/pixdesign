@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Schriftvergleich 2, einzeilig</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wdth,wght@25..151,1..1000&family=Mona+Sans:wdth,wght@75..125,200..900&family=Roboto+Flex:opsz,wdth,wght,XTRA@8..144,25..151,100..1000,323..603&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+@keyframes r0{0%,18%,100%{font-variation-settings:"wght" 890.7, "wdth" 25.8, "opsz" 144.0, "XTRA" 468.9}40%,82%{font-variation-settings:"wght" 600, "wdth" 25, "opsz" 144, "XTRA" 468}}
+.r0{font-variation-settings:"wght" 600, "wdth" 25, "opsz" 144, "XTRA" 468;animation:r0 3.2s cubic-bezier(.7,0,.2,1) infinite}
+@keyframes p0{0%,18%,100%{font-variation-settings:"wght" 890.7, "wdth" 25.8, "opsz" 144.0, "XTRA" 468.9}40%,82%{font-variation-settings:"wght" 1000, "wdth" 151, "opsz" 144, "XTRA" 603}}
+.p0{font-variation-settings:"wght" 1000, "wdth" 151, "opsz" 144, "XTRA" 603;animation:p0 3.2s cubic-bezier(.7,0,.2,1) infinite}
+@keyframes r1{0%,18%,100%{font-variation-settings:"wght" 940.7, "wdth" 26.4}40%,82%{font-variation-settings:"wght" 600, "wdth" 25}}
+.r1{font-variation-settings:"wght" 600, "wdth" 25;animation:r1 3.2s cubic-bezier(.7,0,.2,1) infinite}
+@keyframes p1{0%,18%,100%{font-variation-settings:"wght" 940.7, "wdth" 26.4}40%,82%{font-variation-settings:"wght" 1000, "wdth" 151}}
+.p1{font-variation-settings:"wght" 1000, "wdth" 151;animation:p1 3.2s cubic-bezier(.7,0,.2,1) infinite}
+@keyframes r2{0%,18%,100%{font-variation-settings:"wght" 900.0, "wdth" 79.2}40%,82%{font-variation-settings:"wght" 650, "wdth" 75}}
+.r2{font-variation-settings:"wght" 650, "wdth" 75;animation:r2 3.2s cubic-bezier(.7,0,.2,1) infinite}
+@keyframes p2{0%,18%,100%{font-variation-settings:"wght" 900.0, "wdth" 79.2}40%,82%{font-variation-settings:"wght" 900, "wdth" 125}}
+.p2{font-variation-settings:"wght" 900, "wdth" 125;animation:p2 3.2s cubic-bezier(.7,0,.2,1) infinite}
+@media (prefers-reduced-motion:reduce){span{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 1440px; height: 930px; background: #000; font-family: 'Google Sans Flex', 'Helvetica Neue', Arial, sans-serif; overflow: hidden; display: flex; flex-direction: column">
+<section style="background: #1400ff; color: #fff; padding: 24px 40px; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; font-size: 20px; font-weight: 500"><span>Roboto Flex</span><span>Breite 25 bis 151 plus Zusatzachsen, stufenlos</span></div>
+<h2 style="margin: 0; font-family: 'Roboto Flex', 'Arial Black', sans-serif; font-weight: 1000; font-size: 18.27vw; line-height: .76; white-space: pre"><span class="r0">CRISPY </span><span class="p0">PIX</span><span class="r0">ELS.</span></h2>
+</section>
+<section style="background: #ff0000; color: #000; padding: 24px 40px; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; font-size: 20px; font-weight: 500"><span>Google Sans Flex</span><span>Breite 25 bis 151, schon die Textschrift der Seite</span></div>
+<h2 style="margin: 0; font-family: 'Google Sans Flex', 'Arial Black', sans-serif; font-weight: 1000; font-size: 15.56vw; line-height: .76; white-space: pre"><span class="r1">CRISPY </span><span class="p1">PIX</span><span class="r1">ELS.</span></h2>
+</section>
+<section style="background: #000; color: #fff; padding: 24px 40px; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; font-size: 20px; font-weight: 500"><span>Mona Sans</span><span>Breite 75 bis 125, sachlich und modern</span></div>
+<h2 style="margin: 0; font-family: 'Mona Sans', 'Arial Black', sans-serif; font-weight: 900; font-size: 16.04vw; line-height: .76; white-space: pre"><span class="r2">CRISPY </span><span class="p2">PIX</span><span class="r2">ELS.</span></h2>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":930}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

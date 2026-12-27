@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Startbildschirm D-Variabel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Anybody:wdth,wght@50..150,100..900&family=Google+Sans+Flex:wght@300..700&family=Jersey+10&family=Space+Mono:wght@400;700&family=Unbounded:wght@400..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:inherit}a:hover{opacity:.72}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+</style>
+</helmet>
+<div style="background: #000; color: #fff; font-family: 'Google Sans Flex', 'Helvetica Neue', Arial, sans-serif; font-size: 20px; line-height: 1.45; overflow: hidden">
+<header style="max-width: 1760px; margin: 0 auto; box-sizing: border-box; padding: 32px clamp(20px, 2.8vw, 48px) 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 40px">
+<a href="#start" aria-label="PIX, zur Startseite" style="display: block; line-height: 0; padding: 8px 0"><svg width="190" height="38" viewBox="0 0 1043 209" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M1043 0 834.8 104 1043 208H929.4L778 132.4 626.6 208H513L721.2 104 513 0H626.6L778 75.6 929.4 0Z"></path><path d="M527 0V208H467V0Z"></path><path fill-rule="evenodd" d="M60 208H0V0H298.2C366.6 0 480-2 480 70.5 480 143 363.7 141 298.2 141H60ZM60 101V40H298.2C332.6 41.2 420 38 420 70.5 420 103 335.9 102.2 298.2 101Z"></path></svg></a>
+<nav aria-label="Hauptmenü" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 18px; font-weight: 500">
+<a href="#foto" style="text-decoration: none; padding: 10px 0">Fotografie</a>
+<a href="#video" style="text-decoration: none; padding: 10px 0">Video</a>
+<a href="#uxui" style="text-decoration: none; padding: 10px 0">UX/UI</a>
+<a href="#beratung" style="text-decoration: none; padding: 10px 0">Für dich gebaut</a>
+<a href="#kontakt" style="text-decoration: none; padding: 10px 0">Kontakt</a>
+</nav>
+</header>
+<main id="start" style="padding-top: 28px">
+<dc-import name="Film" family="Anybody" weight="900" hint-size="100%,720px"></dc-import>
+<div style="max-width: 1760px; margin: 0 auto; box-sizing: border-box; padding: clamp(24px, 2.4vw, 40px) clamp(20px, 2.8vw, 48px) 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 64px">
+<h1 style="margin: 0; max-width: 860px; font-size: clamp(20px, 1.9vw, 28px); font-weight: 300; line-height: 1.36; text-wrap: pretty">Ich bin Michael. Ich fotografiere, filme und gestalte in Frankfurt. Und ich baue Werkzeuge, die Betrieben Arbeit abnehmen.</h1>
+<a href="#kontakt" style="display: inline-flex; align-items: center; min-height: 60px; box-sizing: border-box; padding: 0 32px; background: #fff; color: #000; font-weight: 600; text-decoration: none">Erzähl mir, was du vorhast</a>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1010}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

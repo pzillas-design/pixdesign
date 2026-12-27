@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>PIX Startseite</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Anybody:wdth,wght@50..150,100..900&family=Google+Sans+Flex:wght@300..700&family=Jersey+10&family=Space+Mono:wght@400;700&family=Unbounded:wght@400..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:inherit}a:hover{opacity:.72}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@keyframes ton{50%{transform:scaleY(.35)}}
+@keyframes z1{0%,30%{opacity:0;transform:translateY(8px)}36%,100%{opacity:1;transform:none}}
+@keyframes z2{0%,38%{opacity:0;transform:translateY(8px)}44%,100%{opacity:1;transform:none}}
+@keyframes z3{0%,46%{opacity:0;transform:translateY(8px)}52%,100%{opacity:1;transform:none}}
+@keyframes z4{0%,54%{opacity:0;transform:translateY(8px)}60%,100%{opacity:1;transform:none}}
+@keyframes lauf{0%{clip-path:inset(0 100% 0 0)}30%,100%{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="background: #000; color: #fff; font-family: 'Google Sans Flex', 'Helvetica Neue', Arial, sans-serif; font-size: 20px; line-height: 1.45; overflow: hidden">
+
+<header style="max-width: 1760px; margin: 0 auto; box-sizing: border-box; padding: 32px clamp(20px, 2.8vw, 48px) 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 40px">
+<a href="#start" aria-label="PIX, zur Startseite" style="display: block; line-height: 0; padding: 8px 0"><svg width="190" height="38" viewBox="0 0 1043 209" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M1043 0 834.8 104 1043 208H929.4L778 132.4 626.6 208H513L721.2 104 513 0H626.6L778 75.6 929.4 0Z"></path><path d="M527 0V208H467V0Z"></path><path fill-rule="evenodd" d="M60 208H0V0H298.2C366.6 0 480-2 480 70.5 480 143 363.7 141 298.2 141H60ZM60 101V40H298.2C332.6 41.2 420 38 420 70.5 420 103 335.9 102.2 298.2 101Z"></path></svg></a>
+<nav aria-label="Hauptmenü" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 18px; font-weight: 500">
+<a href="#foto" style="text-decoration: none; padding: 10px 0">Fotografie</a>
+<a href="#video" style="text-decoration: none; padding: 10px 0">Video</a>
+<a href="#uxui" style="text-decoration: none; padding: 10px 0">UX/UI</a>
+<a href="#beratung" style="text-decoration: none; padding: 10px 0">Für dich gebaut</a>
+<a href="#kontakt" style="text-decoration: none; padding: 10px 0">Kontakt</a>
+</nav>
+</header>
+
+<main>
+<section id="start" style="max-width: 1760px; margin: 0 auto; box-sizing: border-box; padding: clamp(36px, 4vw, 64px) clamp(20px, 2.8vw, 48px) clamp(72px, 8vw, 128px)">
+<dc-import name="Film" family="Anybody" weight="900" hint-size="100%,720px"></dc-import>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px 64px; margin-top: clamp(44px, 5vw, 80px)">
+<h1 style="margin: 0; max-width: 940px; font-size: clamp(24px, 2.7vw, 42px); font-weight: 300; line-height: 1.32; text-wrap: pretty">Ich bin Michael. Ich fotografiere, filme und gestalte in Frankfurt. Und ich baue Werkzeuge, die Betrieben Arbeit abnehmen.</h1>
+<a href="#kontakt" style="display: inline-flex; align-items: center; min-height: 60px; box-sizing: border-box; padding: 0 32px; background: #fff; color: #000; font-weight: 600; text-decoration: none">Erzähl mir, was du vorhast</a>
+</div>
+</section>
+
+<section id="foto" style="border-top: 4px solid #80ff00">
+<div style="max-width: 1760px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 6vw, 96px) clamp(20px, 2.8vw, 48px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 64px; margin-bottom: clamp(28px, 3vw, 48px)">
+<h2 style="margin: 0; font-family: 'Space Mono', 'Courier New', monospace; font-weight: 400; font-size: clamp(38px, 6vw, 96px); line-height: 1; text-transform: uppercase">Fotografie</h2>
+<p style="margin: 0; max-width: 480px; text-wrap: pretty">Immobilien, Architektur, Drohne, Events und Portraits. In Frankfurt und 150 Kilometer drumherum.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<img src="/_blob/f7e4e889de2b5a48bfc81b46b215b160" alt="Luftbild von Frankfurt mit dem Europaturm" style="display: block; width: 100%; height: clamp(240px, 42vw, 720px); object-fit: cover">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 4px">
+<img src="/_blob/a2d553fd69c9602f5a82a7c89a34d582" alt="Heller Essbereich mit rundem Tisch und Holztreppe" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover">
+<img src="/_blob/7ac1163bd8de4b1008151477417e8680" alt="Schlosshotel mit Park von oben" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover">
+<img src="/_blob/96dc5f703b9c20124a33f1e340b95435" alt="Wohnzimmer mit Glasfront und grauem Sofa" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover">
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 4px">
+<img src="/_blob/8f7576b0b8f0b85c958464229a014bd4" alt="Vier Gäste lachen bei einer Veranstaltung in die Kamera" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover">
+<img src="/_blob/652902754ab8f9e6b5ae5eb7a4a21d02" alt="Portrait eines Mannes mit Brille und schwarzem Hemd" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 22%">
+<img src="/_blob/a10d05044926885368b620cf20d37bc6" alt="Zwei Frauen mit Sonnenbrille vor einem Geschäft, Passanten in Bewegung" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover">
+</div>
+</div>
+</div>
+</section>
+
+<section id="video" style="background: #ff0000; color: #000">
+<div style="max-width: 1760px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 6vw, 96px) clamp(20px, 2.8vw, 48px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 64px; margin-bottom: clamp(28px, 3vw, 48px)">
+<h2 style="margin: 0; font-family: 'Space Mono', 'Courier New', monospace; font-weight: 400; font-size: clamp(38px, 6vw, 96px); line-height: 1; text-transform: uppercase">Video</h2>
+<p style="margin: 0; max-width: 480px; text-wrap: pretty">Imagefilme, Reportagen, Recruiting. Vom Konzept über den Dreh bis zu Schnitt und Animation.</p>
+</div>
+<a href="https://vimeo.com/pzillas" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 40px; padding: 30px 0; border-top: 2px solid #000; text-decoration: none">
+<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" style="flex: none"><path d="M2 0 42 22 2 44Z" fill="#000"></path></svg>
+<h3 style="margin: 0; flex: 3 1 260px; font-size: clamp(26px, 3vw, 46px); font-weight: 400; line-height: 1.12">Endstation Teneriffa</h3>
+<p style="margin: 0; flex: 3 1 280px; text-wrap: pretty">Reportage über Menschen, die vor Konflikten und Armut aus Westafrika auf die Urlaubsinsel fliehen.</p></a>
+<a href="https://vimeo.com/pzillas" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 40px; padding: 30px 0; border-top: 2px solid #000; text-decoration: none">
+<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" style="flex: none"><path d="M2 0 42 22 2 44Z" fill="#000"></path></svg>
+<h3 style="margin: 0; flex: 3 1 260px; font-size: clamp(26px, 3vw, 46px); font-weight: 400; line-height: 1.12">Augmented Spaces</h3>
+<p style="margin: 0; flex: 3 1 280px; text-wrap: pretty">Ein Kollektiv aus Künstlern und Performern holt Kunstwerke in die Augmented Reality.</p></a>
+<a href="https://vimeo.com/pzillas" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 40px; padding: 30px 0; border-top: 2px solid #000; border-bottom: 2px solid #000; text-decoration: none">
+<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" style="flex: none"><path d="M2 0 42 22 2 44Z" fill="#000"></path></svg>
+<h3 style="margin: 0; flex: 3 1 260px; font-size: clamp(26px, 3vw, 46px); font-weight: 400; line-height: 1.12">Ein Tag mit ITler Evgenij</h3>
+<p style="margin: 0; flex: 3 1 280px; text-wrap: pretty">Recruiting-Kampagne für Telroth: einen Tag lang mit IT-Spezialisten, Azubis und Vertrieb unterwegs.</p></a>
+</div>
+</section>
+
+<section id="uxui" style="background: #1400ff">
+<div style="max-width: 1760px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 6vw, 96px) clamp(20px, 2.8vw, 48px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 64px; margin-bottom: clamp(28px, 3vw, 48px)">
+<h2 style="margin: 0; font-family: 'Space Mono', 'Courier New', monospace; font-weight: 400; font-size: clamp(38px, 6vw, 96px); line-height: 1; text-transform: uppercase">UX/UI</h2>
+<p style="margin: 0; max-width: 480px; text-wrap: pretty">Webseiten, Apps und Software, die man ohne Anleitung versteht.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(560px, 100%), 1fr)); gap: clamp(32px, 3.4vw, 56px) clamp(20px, 2.2vw, 36px)">
+<a href="https://www.pzillas.com/uxui/leasehub" style="display: flex; flex-direction: column; gap: 16px; text-decoration: none"><img src="/_blob/23ab836db40def8c956815d91afb2f06" alt="Leasehub: Vorgangsansicht einer Leasinganfrage" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 0 0"><h3 style="margin: 0; font-size: 30px; font-weight: 500; line-height: 1.15">Leasehub</h3><p style="margin: 0; max-width: 560px; text-wrap: pretty">Software für Leasingverträge. Klare Oberfläche, automatisierte Abläufe, mehr Zeit für Kunden.</p></a>
+<a href="https://www.pzillas.com/uxui/tososto" style="display: flex; flex-direction: column; gap: 16px; text-decoration: none"><img src="/_blob/ace17f1a6a0ae3c8f77c09de6f268270" alt="Tososto: Firmenprofil mit Leistungen" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 0 0"><h3 style="margin: 0; font-size: 30px; font-weight: 500; line-height: 1.15">Tososto</h3><p style="margin: 0; max-width: 560px; text-wrap: pretty">Plattform, auf der Projektentwickler, Investoren und Baufirmen für nachhaltige Immobilien zusammenfinden.</p></a>
+<a href="https://expose.ae" style="display: flex; flex-direction: column; gap: 16px; text-decoration: none"><img src="/_blob/991bf6f542084af1f8e27e775a2626d1" alt="exposé auf dem Handy: ein Wohnzimmerfoto mit eingezeichneten Änderungen" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 34%"><h3 style="margin: 0; font-size: 30px; font-weight: 500; line-height: 1.15">exposé</h3><p style="margin: 0; max-width: 560px; text-wrap: pretty">Mein eigenes Produkt. Immobilienfotos bearbeiten, indem man einzeichnet, was anders werden soll.</p></a>
+<a href="https://www.pzillas.com/uxui/600kids" style="display: flex; flex-direction: column; gap: 16px; text-decoration: none"><img src="/_blob/ba19687d898214759b556fae31901f0c" alt="600kids.org: Startseite der Hilfsorganisation" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 0 0"><h3 style="margin: 0; font-size: 30px; font-weight: 500; line-height: 1.15">600kids.org</h3><p style="margin: 0; max-width: 560px; text-wrap: pretty">Webseite für eine Organisation, die Kinder in Myanmar unterstützt.</p></a>
+</div>
+</div>
+</section>
+
+<section id="beratung" style="background: #fff; color: #000">
+<div style="max-width: 1760px; margin: 0 auto; box-sizing: border-box; padding: clamp(64px, 8vw, 136px) clamp(20px, 2.8vw, 48px)">
+<h2 style="margin: 0 0 28px; font-family: 'Space Mono', 'Courier New', monospace; font-weight: 400; font-size: clamp(34px, 6vw, 96px); line-height: 1.04; text-transform: uppercase">Was nervt euch<br>jede Woche?</h2>
+<p style="margin: 0 0 clamp(36px, 4.4vw, 72px); max-width: 940px; font-size: clamp(22px, 2.3vw, 34px); font-weight: 300; line-height: 1.36; text-wrap: pretty">Berichte abtippen, Angebote schreiben, Unterlagen sortieren. Ich schaue mir an, wie ihr arbeitet, und baue euch ein Werkzeug, das euch das abnimmt.</p>
+
+<div style="background: #000; color: #fff; padding: clamp(20px, 4vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 36px clamp(32px, 5vw, 88px); align-items: center">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 7px; height: 96px">
+<span style="flex: 1 1 0; height: 26%; background: #5b4dff; animation: ton 1.1s infinite"></span><span style="flex: 1 1 0; height: 58%; background: #ff0000; animation: ton .9s infinite"></span><span style="flex: 1 1 0; height: 88%; background: #5b4dff; animation: ton 1.3s infinite"></span><span style="flex: 1 1 0; height: 44%; background: #5b4dff; animation: ton 1s infinite"></span><span style="flex: 1 1 0; height: 70%; background: #ff0000; animation: ton 1.2s infinite"></span><span style="flex: 1 1 0; height: 100%; background: #5b4dff; animation: ton .8s infinite"></span><span style="flex: 1 1 0; height: 62%; background: #80ff00; animation: ton 1.1s infinite"></span><span style="flex: 1 1 0; height: 34%; background: #5b4dff; animation: ton 1.4s infinite"></span><span style="flex: 1 1 0; height: 78%; background: #ff0000; animation: ton .9s infinite"></span><span style="flex: 1 1 0; height: 52%; background: #5b4dff; animation: ton 1.2s infinite"></span><span style="flex: 1 1 0; height: 92%; background: #5b4dff; animation: ton 1s infinite"></span><span style="flex: 1 1 0; height: 30%; background: #ff0000; animation: ton 1.3s infinite"></span>
+</div>
+<p style="margin: 0; font-size: clamp(22px, 2.1vw, 32px); font-weight: 300; line-height: 1.38; text-wrap: pretty; animation: lauf 12s linear infinite">„Heizung Müllerstraße 12, Umwälzpumpe getauscht, zwei Stunden, läuft wieder. Dichtung muss ich noch nachbestellen.“</p>
+<p style="margin: 0; font-size: 16px; color: #b8b8b8">Beispiel: Der Techniker spricht nach dem Termin kurz ins Handy.</p>
+</div>
+<div style="background: #fff; color: #000; padding: clamp(22px, 2.6vw, 40px); display: flex; flex-direction: column">
+<h3 style="margin: 0 0 18px; font-size: 28px; font-weight: 600; line-height: 1.15">Einsatzbericht</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 0 20px; padding: 13px 0; border-top: 1px solid #000; animation: z1 12s infinite"><span style="flex: 0 0 120px; color: #595959">Ort</span><span style="flex: 1 1 180px; font-weight: 500">Müllerstraße 12</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 0 20px; padding: 13px 0; border-top: 1px solid #000; animation: z2 12s infinite"><span style="flex: 0 0 120px; color: #595959">Arbeit</span><span style="flex: 1 1 180px; font-weight: 500">Umwälzpumpe getauscht</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 0 20px; padding: 13px 0; border-top: 1px solid #000; animation: z3 12s infinite"><span style="flex: 0 0 120px; color: #595959">Zeit</span><span style="flex: 1 1 180px; font-weight: 500">2 Stunden</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 0 20px; padding: 13px 0; border-top: 1px solid #000; border-bottom: 1px solid #000; animation: z4 12s infinite"><span style="flex: 0 0 120px; color: #595959">Offen</span><span style="flex: 1 1 180px; font-weight: 500">Dichtung nachbestellen</span></div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 40px clamp(28px, 4vw, 72px); margin-top: clamp(48px, 5.4vw, 88px)">
+<div style="display: flex; flex-direction: column; gap: 12px"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path fill-rule="evenodd" fill="#ff0000" d="M0 0H56V56H0ZM28 0A28 28 0 1 0 28 56A28 28 0 1 0 28 0Z"></path></svg><h3 style="margin: 8px 0 0; font-size: 34px; font-weight: 500; line-height: 1.1">Zuschauen</h3><p style="margin: 0; text-wrap: pretty">Ich bin einen halben Tag bei euch im Betrieb. Danach wisst ihr, was sich lohnt. Und was nicht.</p></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path fill="#6bd600" d="M0 0H28V28ZM28 0H56V28ZM0 56H28V28ZM28 56H56V28Z"></path></svg><h3 style="margin: 8px 0 0; font-size: 34px; font-weight: 500; line-height: 1.1">Ausprobieren</h3><p style="margin: 0; text-wrap: pretty">Ein Prototyp für ein einziges Problem, zum Festpreis. Ihr testet ihn im Alltag.</p></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path fill="#1400ff" d="M0 0H14V56H0ZM28 0H42V56H28Z"></path></svg><h3 style="margin: 8px 0 0; font-size: 34px; font-weight: 500; line-height: 1.1">Einführen</h3><p style="margin: 0; text-wrap: pretty">Ich baue es fertig und zeige es eurem Team. So einfach, dass es jeder benutzt.</p></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 36px clamp(32px, 5vw, 88px); align-items: center; margin-top: clamp(56px, 6.4vw, 104px)">
+<img src="/_blob/e347ecff69b86d946bb1e6f79b462f13" alt="Techniker-App auf dem Tablet mit einem Wartungsformular" style="display: block; width: 100%; height: clamp(320px, 34vw, 560px); object-fit: contain; background: #000">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<h3 style="margin: 0; font-size: clamp(28px, 3vw, 46px); font-weight: 400; line-height: 1.14; text-wrap: balance">Vom Klemmbrett aufs Tablet</h3>
+<p style="margin: 0; max-width: 560px; text-wrap: pretty">Für einen Dienstleister in der Wassertechnik habe ich die Techniker-App gestaltet. Sie erfasst Tätigkeiten und Zeiten und fertigt Berichte an. Vorher lief das auf Papier.</p>
+<p style="margin: 0; max-width: 560px; text-wrap: pretty">Neue Werkzeuge arbeiten im Hintergrund oft mit KI. Wo eure Daten liegen, klären wir, bevor es losgeht.</p>
+<a href="#kontakt" style="display: inline-flex; align-items: center; min-height: 60px; box-sizing: border-box; padding: 0 32px; background: #000; color: #fff; font-weight: 600; text-decoration: none">Erzähl mir von deinem Betrieb</a>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="Kundenstimmen" style="max-width: 1760px; margin: 0 auto; box-sizing: border-box; padding: clamp(64px, 7vw, 120px) clamp(20px, 2.8vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 48px clamp(28px, 4vw, 72px)">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 20px"><blockquote style="margin: 0; font-size: clamp(22px, 1.9vw, 30px); font-weight: 300; line-height: 1.34; text-wrap: pretty">„Sehr schnell, sehr unkompliziert und sehr gut gestaltet.“</blockquote><figcaption style="font-size: 17px; color: #b8b8b8">Sven, Salto Film UG</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 20px"><blockquote style="margin: 0; font-size: clamp(22px, 1.9vw, 30px); font-weight: 300; line-height: 1.34; text-wrap: pretty">„Hat den Sachverhalt schnell verstanden (obwohl er ziemlich komplex ist) und dem Video einen sehr professionellen Anstrich gegeben.“</blockquote><figcaption style="font-size: 17px; color: #b8b8b8">Manuela, CATHI Distribution GmbH</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 20px"><blockquote style="margin: 0; font-size: clamp(22px, 1.9vw, 30px); font-weight: 300; line-height: 1.34; text-wrap: pretty">„Die Anforderungen wurden sogar übertroffen. Die Kommunikation und Zusammenarbeit war zu jedem Zeitpunkt optimal.“</blockquote><figcaption style="font-size: 17px; color: #b8b8b8">Joelina, SlidePresenter GmbH</figcaption></figure>
+</section>
+</main>
+
+<footer id="kontakt" style="background: #1400ff">
+<div style="max-width: 1760px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 6vw, 96px) clamp(20px, 2.8vw, 48px) 36px">
+<h2 style="margin: 0 0 20px; font-family: 'Space Mono', 'Courier New', monospace; font-weight: 400; font-size: clamp(30px, 6vw, 96px); line-height: 1.04; text-transform: uppercase">Was hast du vor?</h2>
+<a href="mailto:pzillas2@gmail.com" style="display: inline-block; padding: 8px 0; font-size: clamp(22px, 2.7vw, 42px); font-weight: 300; text-underline-offset: 6px; text-decoration-thickness: 2px">pzillas2@gmail.com</a>
+<svg viewBox="0 0 1043 209" fill="#fff" role="img" aria-label="PIX" style="display: block; width: 100%; height: auto; margin: clamp(48px, 6vw, 96px) 0 32px"><path fill-rule="evenodd" d="M1043 0 834.8 104 1043 208H929.4L778 132.4 626.6 208H513L721.2 104 513 0H626.6L778 75.6 929.4 0Z"></path><path d="M527 0V208H467V0Z"></path><path fill-rule="evenodd" d="M60 208H0V0H298.2C366.6 0 480-2 480 70.5 480 143 363.7 141 298.2 141H60ZM60 101V40H298.2C332.6 41.2 420 38 420 70.5 420 103 335.9 102.2 298.2 101Z"></path></svg>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 40px; font-size: 17px">
+<span style="padding: 10px 0">Michael Pzillas, Frankfurt am Main</span>
+<div style="display: flex; flex-wrap: wrap; gap: 0 28px"><a href="https://vimeo.com/pzillas" style="text-decoration: none; padding: 10px 0">Vimeo</a><a href="https://www.youtube.com/channel/UCG7A7KcwGf2p72k74aZY7Hg" style="text-decoration: none; padding: 10px 0">YouTube</a><a href="https://www.instagram.com/michazillas/" style="text-decoration: none; padding: 10px 0">Instagram</a><a href="https://www.pzillas.com/impressum" style="text-decoration: none; padding: 10px 0">Impressum</a></div>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7920}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

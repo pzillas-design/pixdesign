@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>PIX Startseite auf dem Handy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:inherit}a:hover{opacity:.72}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.tile:hover{opacity:1}
+.tile img{transition:clip-path .5s cubic-bezier(.2,.8,.2,1)}
+.tile:hover .k{clip-path:circle(75%)!important}
+.tile:hover .d{clip-path:polygon(0 0,50% 0,50% 0,100% 0,100% 100%,50% 100%,0 100%)!important}
+.tile:hover .b{clip-path:polygon(0 0,50% 0,50% 100%,50% 100%,50% 0,100% 0,100% 100%,0 100%)!important}
+@keyframes auf{from{transform:scale(0)}}
+@keyframes ton{50%{transform:scaleY(.35)}}
+@keyframes z1{0%,30%{opacity:0;transform:translateY(8px)}36%,100%{opacity:1;transform:none}}
+@keyframes z2{0%,38%{opacity:0;transform:translateY(8px)}44%,100%{opacity:1;transform:none}}
+@keyframes z3{0%,46%{opacity:0;transform:translateY(8px)}52%,100%{opacity:1;transform:none}}
+@keyframes z4{0%,54%{opacity:0;transform:translateY(8px)}60%,100%{opacity:1;transform:none}}
+@keyframes lauf{0%{clip-path:inset(0 100% 0 0)}30%,100%{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 100%; background: #000"><dc-import name="Main" hint-size="100%,8000px"></dc-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":8000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

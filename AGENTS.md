@@ -1,3 +1,5 @@
+> **Dieser Zweig (`pzillas-neu`) enthält die neue Webseite pzillas.com in `neu/`. Zuerst `neu/PROJEKT.md` lesen. Alles unter dieser Zeile gilt für den alten PIX-Chat auf `main`.**
+
 # PIX Website — Agent Guide
 
 React + TypeScript + Vite. Portfolio-Chat für Michael Pzillas (PIX), Frankfurt.

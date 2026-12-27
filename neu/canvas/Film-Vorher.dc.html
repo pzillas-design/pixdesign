@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>PIX Film, vorige Fassung</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Anybody:wdth,wght@50..150,100..900&family=Google+Sans+Flex:wght@300..700&family=Jersey+10&family=Space+Mono:wght@400;700&family=Unbounded:wght@400..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; aspect-ratio: 21 / 9; background: #000; overflow: hidden">
+<canvas ref="{{ cv }}" role="img" aria-label="Animation: Aus Kreis, Pfeil und Balken werden Foto, Film und UX/UI. Eine Sprachnotiz wird zum Dokument. Drei Farbkreise treffen sich bei einem Menschen: Für dich gebaut. Am Ende das PIX-Logo" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<img ref="{{ i0 }}" src="/_blob/f7e4e889de2b5a48bfc81b46b215b160" alt="" style="position: absolute; width: 1px; height: 1px; opacity: 0">
+<img ref="{{ i1 }}" src="/_blob/a2d553fd69c9602f5a82a7c89a34d582" alt="" style="position: absolute; width: 1px; height: 1px; opacity: 0">
+<img ref="{{ i2 }}" src="/_blob/3252a3523a333fb3c079e9fec43aa75d" alt="" style="position: absolute; width: 1px; height: 1px; opacity: 0">
+<img ref="{{ i3 }}" src="/_blob/ace17f1a6a0ae3c8f77c09de6f268270" alt="" style="position: absolute; width: 1px; height: 1px; opacity: 0">
+<button type="button" onClick="{{ toggle }}" aria-label="{{ label }}" style="position: absolute; right: 16px; bottom: 16px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 0; background: #000; color: #fff; cursor: pointer; display: {{ knopf }}; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="{{ icon }}"></path></svg></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"still":{"editor":null},"family":{"editor":"enum","default":"Anybody","options":["Anybody","Unbounded","Anton","Jersey 10","Space Mono"]},"weight":{"editor":"enum","default":"900","options":["400","700","900"]},"start":{"editor":"range","default":0,"min":0,"max":14.9,"step":0.1,"unit":"s"},"$preview":{"width":1440,"height":617}}'>
+const R = '#ff0000', G = '#80ff00', B = '#1400ff', K = '#000', Wt = '#fff';
+const cl = (x) => Math.max(0, Math.min(1, x));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const io = (p) => (p < .5 ? 8 * p * p * p * p : 1 - Math.pow(-2 * p + 2, 4) / 2);
+const out = (p) => 1 - Math.pow(1 - p, 4);
+const mix = (a, b, p) => a + (b - a) * p;
+const CUT = [0, 1.8, 4.1, 6.3, 8.5, 10.2, 13.3, 15];
+const TR = .7;
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { on: true };
+    this.im = [];
+    this.set = [0, 1, 2, 3].map((n) => (e) => { if (e) this.im[n] = e; });
+    this.setCv = (e) => { if (e) this.c = e; };
+    this.toggle = () => {
+      const on = !this.state.on;
+      this.setState({ on });
+      this.play(on);
+    };
+  }
+
+  componentDidMount() {
+    this.pos = Number(this.props.start) || 0;
+    this.off = document.createElement('canvas');
+    this.vis = true;
+    this.mq = matchMedia('(prefers-reduced-motion: reduce)');
+    this.onMq = () => {
+      if (this.steht()) return;
+      if (this.mq.matches) { this.pos = 1.6; this.setState({ on: false }); this.play(false); }
+      else { this.setState({ on: true }); this.play(true); }
+    };
+    this.mq.addEventListener('change', this.onMq);
+    this.ro = new ResizeObserver(() => this.draw());
+    this.ro.observe(this.c);
+    this.io = new IntersectionObserver((e) => { this.vis = e[0].isIntersecting; });
+    this.io.observe(this.c);
+    try { document.fonts.load(this.font(80), 'FOTOÜ').then(() => { this.fit = {}; this.draw(); }); } catch (e) {}
+    this.neu = () => { this.fit = {}; this.draw(); };
+    document.fonts.addEventListener('loadingdone', this.neu);
+    this.im.forEach((m) => { if (!m.complete) m.addEventListener('load', () => this.draw()); });
+    if (this.steht()) { this.pos = Number(this.props.still); this.setState({ on: false }); this.draw(); return; }
+    this.onMq();
+  }
+
+  steht() { return this.props.still !== undefined && this.props.still !== null && this.props.still !== ''; }
+
+  componentWillUnmount() {
+    document.fonts.removeEventListener('loadingdone', this.neu);
+    cancelAnimationFrame(this.raf);
+    this.ro.disconnect(); this.io.disconnect();
+    this.mq.removeEventListener('change', this.onMq);
+  }
+
+  play(on) {
+    cancelAnimationFrame(this.raf);
+    this.draw();
+    if (!on) return;
+    let last = performance.now();
+    const step = (n) => {
+      const d = Math.min(.1, (n - last) / 1000);
+      last = n;
+      if (this.vis) { this.pos = (this.pos + d) % 15; this.draw(); }
+      this.raf = requestAnimationFrame(step);
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+
+  font(px, st) { return (st ? st + ' ' : '') + (this.props.weight || '900') + ' ' + px + 'px "' + (this.props.family || 'Anybody') + '", "Arial Black", sans-serif'; }
+
+  marke(x) {
+    x.save();
+    x.font = this.font(100, 'ultra-condensed');
+    const a = x.measureText('MRS').width;
+    x.font = this.font(100, 'extra-expanded');
+    const b = x.measureText('MRS').width;
+    x.restore();
+    return Math.round(a) + '-' + Math.round(b);
+  }
+
+  draw() {
+    const c = this.c;
+    if (!c || !this.off) return;
+    const cw = c.clientWidth, ch = c.clientHeight;
+    if (!cw || !ch) return;
+    const q = Math.min(window.devicePixelRatio || 1, 1.5, 1920 / cw);
+    const w = Math.round(cw * q), h = Math.round(ch * q);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    if (this.off.width !== w || this.off.height !== h) { this.off.width = w; this.off.height = h; }
+    this.W = w; this.H = h;
+    const x = c.getContext('2d'), t = this.pos;
+    let i = 0;
+    while (i < 6 && t >= CUT[i + 1]) i++;
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    this.scene(x, i, t - CUT[i] + (i ? TR : 0));
+    const p = seg(t, CUT[i + 1] - TR, CUT[i + 1]);
+    if (i < 6 && p > 0) {
+      x.save();
+      x.beginPath();
+      this.mask(x, i, io(p));
+      x.clip();
+      this.scene(x, i + 1, t - CUT[i + 1] + TR);
+      x.restore();
+    }
+  }
+
+  mask(x, i, p) {
+    const { W, H } = this;
+    if (i === 0 || i === 4) {
+      x.arc(W / 2, H / 2, p * Math.hypot(W, H) / 2 * 1.02, 0, 7);
+    } else if (i === 1) {
+      const e = mix(-H / 2, W, p);
+      x.moveTo(-1, 0); x.lineTo(e, 0); x.lineTo(e + H / 2, H / 2); x.lineTo(e, H); x.lineTo(-1, H); x.closePath();
+    } else if (i === 2) {
+      const n = 8, s = W / n;
+      for (let k = 0; k < n; k++) { const w = cl(p * 1.6 - k / n * .6); if (w > .004) x.rect(Math.floor(k * s), 0, Math.ceil(s * w) + 1, H); }
+    } else if (i === 3) {
+      const s = H / 3, n = Math.ceil(W / s) + 1;
+      for (let a = 0; a < n; a++) for (let b = 0; b < 3; b++) {
+        const r = cl(p * 1.7 - a / n * .7) * s * .73, u = a * s + s / 2, v = b * s + s / 2;
+        x.moveTo(u + r, v); x.arc(u, v, r, 0, 7);
+      }
+    } else {
+      x.rect(0, 0, W, H);
+      x.moveTo(W / 2, H / 2);
+      x.arc(W / 2, H / 2, (1 - p) * Math.hypot(W, H) / 2, 0, Math.PI * 2, true);
+    }
+  }
+
+  scene(x, i, t) { [this.quilt, this.foto, this.film, this.ux, this.welle, this.mensch, this.logo][i].call(this, x, t); }
+
+  bg(x, c) { x.fillStyle = c; x.fillRect(0, 0, this.W, this.H); }
+
+  pic(x, n, z, dx) {
+    const m = this.im[n], { W, H } = this;
+    if (!m || !m.complete || !m.naturalWidth) { x.fillStyle = '#222'; x.fillRect(0, 0, W, H); return; }
+    const s = Math.max(W / m.naturalWidth, H / m.naturalHeight) * z, a = m.naturalWidth * s, b = m.naturalHeight * s;
+    x.drawImage(m, (W - a) / 2 + (dx || 0) * (a - W) / 2, (H - b) / 2, a, b);
+  }
+
+  tile(x, k, u, v, s, turn, grow) {
+    x.save();
+    x.translate(u + s / 2, v + s / 2);
+    x.rotate(turn * Math.PI / 2);
+    x.scale(grow, grow);
+    x.translate(-s / 2, -s / 2);
+    const o = .6;
+    if (k === 0) { x.fillStyle = R; x.fillRect(-o, -o, s + 2 * o, s + 2 * o); x.fillStyle = K; x.beginPath(); x.arc(s / 2, s / 2, s / 2, 0, 7); x.fill(); }
+    if (k === 1) {
+      x.fillStyle = G; x.fillRect(-o, -o, s + 2 * o, s + 2 * o); x.fillStyle = K; x.beginPath();
+      for (const a of [0, s / 2]) { x.moveTo(a, 0); x.lineTo(a + s / 2, s / 2); x.lineTo(a, s); x.closePath(); }
+      x.fill();
+    }
+    if (k === 2) { x.fillStyle = B; x.fillRect(-o, -o, s / 4 + o, s + 2 * o); x.fillRect(s / 2, -o, s / 4, s + 2 * o); }
+    if (k === 5) { x.fillStyle = B; x.fillRect(-o, -o, s + 2 * o, s + 2 * o); x.fillStyle = K; x.beginPath(); x.arc(s / 2, s / 2, s / 2, 0, 7); x.fill(); }
+    if (k === 6) { x.fillStyle = B; x.fillRect(-o, -o, s + 2 * o, s + 2 * o); x.fillStyle = Wt; x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, s, 0, Math.PI / 2); x.fill(); }
+    if (k === 3) { x.fillStyle = Wt; x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, s, 0, Math.PI / 2); x.fill(); }
+    if (k === 4) { x.fillStyle = Wt; x.beginPath(); x.arc(s / 2, s / 2, s / 2, 0, 7); x.fill(); x.fillStyle = R; x.beginPath(); x.arc(s / 2, s / 2, s / 4, 0, 7); x.fill(); }
+    x.restore();
+  }
+
+  quilt(x, t) {
+    this.bg(x, K);
+    const { W, H } = this, s = H / 2, n = Math.ceil(W / s / 2) * 2 + 1, x0 = (W - n * s) / 2;
+    const set = [2, 5, 0, 6, 5, 0, 2, 1, 6, 4];
+    for (let a = 0; a < n; a++) for (let b = 0; b < 2; b++) {
+      const id = a * 2 + b, d = Math.abs(a - (n - 1) / 2) * .09 + b * .07;
+      const g = out(seg(t, d, d + .5));
+      if (g <= 0) continue;
+      const q = io(seg(t, .8 + d, 1.25 + d)) + io(seg(t, 1.6 + d, 2.05 + d));
+      this.tile(x, set[(id * 3) % 10], x0 + a * s, b * s, s, q * (id % 2 ? 1 : -1), g);
+    }
+  }
+
+  size(x, word) {
+    this.fit = this.fit || {};
+    const key = word + this.W + 'x' + this.H + this.marke(x);
+    if (this.fit[key]) return this.fit[key];
+    x.font = this.font(200);
+    const m = x.measureText(word), cap = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+    const wide = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
+    let f = this.W * .95 / wide;
+    if (cap * f > this.H * .9) f = this.H * .9 / cap;
+    const gap = this.H * .05;
+    const n = Math.max(1, Math.floor((this.H * .94 + gap) / (cap * f + gap)));
+    return (this.fit[key] = { px: 200 * f, cap: cap * f, asc: m.actualBoundingBoxAscent * f, left: m.actualBoundingBoxLeft * f, wide: wide * f, n, gap });
+  }
+
+  dehnen(x, word, t) {
+    const { W, H } = this;
+    this.fit = this.fit || {};
+    const key = 'v' + word + W + 'x' + H + this.marke(x);
+    let z = this.fit[key];
+    if (!z) {
+      const st = ['ultra-condensed', 'extra-condensed', 'condensed', 'semi-condensed', 'normal', 'semi-expanded', 'expanded', 'extra-expanded'];
+      const w = st.map((k) => { x.font = this.font(200, k); return x.measureText(word).width; });
+      const m = x.measureText('F'), cap = m.actualBoundingBoxAscent;
+      const f = Math.min(H * .86 / cap, W * .95 / w[0]);
+      z = this.fit[key] = { px: 200 * f, cap: cap * f, st, w: w.map((a) => a * f) };
+    }
+    const ende = Math.min(W * .95, z.w[7] * 1.12), p = io(seg(t, .35, 1.25)), breite = mix(z.w[0], ende, p);
+    let k = 0;
+    z.w.forEach((a, n) => { if (Math.abs(a - breite) < Math.abs(z.w[k] - breite)) k = n; });
+    const auf = out(seg(t, .1, .6));
+    x.save();
+    x.font = this.font(z.px, z.st[k]);
+    x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+    x.translate((W - breite) / 2, (H + z.cap) / 2 + (1 - auf) * H);
+    x.scale(breite / z.w[k], 1);
+    x.fillText(word, 0, 0);
+    x.restore();
+  }
+
+  words(x, word, t) {
+    if ((this.props.family || 'Anybody') === 'Anybody') { this.dehnen(x, word, t); return; }
+    const { W, H } = this, z = this.size(x, word);
+    x.font = this.font(z.px);
+    x.textBaseline = 'alphabetic';
+    const all = z.n * z.cap + (z.n - 1) * z.gap;
+    for (let r = 0; r < z.n; r++) {
+      const p = out(seg(t, .15 + r * .1, .8 + r * .1)), side = r % 2 ? 1 : -1;
+      const y = (H - all) / 2 + r * (z.cap + z.gap) + z.asc;
+      x.fillText(word, (W - z.wide) / 2 + z.left + side * (1 - p) * W, y);
+    }
+  }
+
+  through(x, word, t, n, z, dx) {
+    const o = this.off.getContext('2d');
+    o.globalCompositeOperation = 'source-over';
+    o.clearRect(0, 0, this.W, this.H);
+    o.fillStyle = K;
+    this.words(o, word, t);
+    o.globalCompositeOperation = 'source-in';
+    this.pic(o, n, z, dx);
+    x.drawImage(this.off, 0, 0);
+  }
+
+  foto(x, t) {
+    const { W, H } = this, D = Math.hypot(W, H) / 2;
+    this.bg(x, R);
+    x.fillStyle = K;
+    if (t < 1.05) this.words(x, 'FOTO', t);
+    else this.through(x, 'FOTO', t, 0, 1.08, 0);
+    const a = io(seg(t, 1.5, 2.1));
+    if (a > 0) { x.save(); x.beginPath(); x.arc(W / 2, H / 2, a * D, 0, 7); x.clip(); this.pic(x, 0, 1.08 + (t - 1.5) * .03, 0); x.restore(); }
+    const s = io(seg(t, 2.35, 2.75));
+    if (s > 0) {
+      x.save(); x.beginPath();
+      x.arc(0, H / 2, s * W * .62, 0, 7); x.moveTo(W + s * W * .62, H / 2); x.arc(W, H / 2, s * W * .62, 0, 7);
+      x.clip(); this.pic(x, 1, 1.12 - (t - 2.35) * .03, 0); x.restore();
+    }
+  }
+
+  film(x, t) {
+    const { W, H } = this;
+    this.bg(x, B);
+    x.fillStyle = Wt;
+    this.words(x, 'FILM', t);
+    const p = seg(t, 1.25, 2.4), o = io(p);
+    if (o > .004) {
+      const n = 4, step = W / n + H / 8;
+      const pfeile = (more) => {
+        x.beginPath();
+        for (let k = -1; k <= n; k++) {
+          const w = o * step / .97 + more, u = k * step + (1 - out(p)) * -W * .5;
+          x.moveTo(u, 0); x.lineTo(u + w, 0); x.lineTo(u + w + H / 2, H / 2); x.lineTo(u + w, H); x.lineTo(u, H); x.lineTo(u + H / 2, H / 2); x.closePath();
+        }
+      };
+      if (o <= .97) { x.fillStyle = G; pfeile(H * .07 * Math.sin(Math.PI * o)); x.fill(); }
+      x.save();
+      if (o > .97) { x.beginPath(); x.rect(0, 0, W, H); } else pfeile(0);
+      x.clip();
+      this.pic(x, 2, 1.25, mix(-.8, .8, seg(t, 1.2, 3.6)));
+      const q = out(seg(t, 2.1, 2.6)), r = H * .17 * q;
+      x.fillStyle = Wt; x.beginPath(); x.moveTo(W / 2 - r * .8, H / 2 - r); x.lineTo(W / 2 + r, H / 2); x.lineTo(W / 2 - r * .8, H / 2 + r); x.fill();
+      x.restore();
+    }
+  }
+
+  ux(x, t) {
+    const { W, H } = this;
+    this.bg(x, B);
+    x.fillStyle = Wt;
+    this.words(x, 'UX/UI', t);
+    const boxes = [[.05, .08, .13, .84], [.2, .08, .75, .12], [.2, .25, .36, .4], [.58, .25, .37, .4], [.2, .7, .17, .22], [.39, .7, .17, .22], [.58, .7, .37, .22]];
+    const a = seg(t, 1.1, 1.5);
+    if (a <= 0) return;
+    const m = io(seg(t, 1.55, 2.05)), f = io(seg(t, 2.2, 2.6));
+    x.save(); x.beginPath();
+    boxes.forEach((b, k) => {
+      const w0 = 1 / 14, u0 = (k * 2 + .5) * w0, up = out(cl(a * 1.6 - k * .08));
+      let u = mix(u0, b[0], m), v = mix(k % 2 ? 0 : 1 - up, b[1], m), w = mix(w0, b[2], m), h = mix(up, b[3], m);
+      const g = f * .12;
+      u -= g; v -= g; w += 2 * g; h += 2 * g;
+      x.rect(u * W, v * H, w * W, h * H);
+    });
+    x.clip();
+    x.fillStyle = K; x.fillRect(0, 0, W, H);
+    x.globalAlpha = seg(t, 1.7, 2.1);
+    this.pic(x, 3, 1.02, 0);
+    x.restore();
+  }
+
+  welle(x, t) {
+    const { W, H } = this;
+    this.bg(x, B);
+    const n = 21, doc = io(seg(t, 1.45, 1.95)), s = W / n, rows = 7, pw = H * 1.02;
+    if (doc > 0) {
+      const ph = H * .86 * doc;
+      x.fillStyle = Wt;
+      x.fillRect((W - pw) / 2, (H - ph) / 2, pw, ph);
+    }
+    for (let k = 0; k < n; k++) {
+      const amp = .16 + .76 * Math.abs(Math.sin(k * 1.7 + t * 7) * Math.sin(k * .61 - t * 4.3));
+      const h0 = H * amp * out(seg(t, .1 + k * .012, .6 + k * .012)), w0 = s * .62;
+      const q = k % rows, c = Math.floor(k / rows), lx = (W - pw) / 2 + pw * .1, lw = pw * .8;
+      const len = [.34, .26, .3][c] * (q === 0 && c === 2 ? 0 : 1);
+      const x1 = lx + [0, .36, .64][c] * lw, y1 = H * .2 + q * H * .098;
+      x.fillStyle = k % 7 === 3 ? G : k % 3 === 1 ? R : doc > .12 ? B : Wt;
+      x.fillRect(mix(k * s + s * .19, x1, doc), mix((H - h0) / 2, y1, doc), mix(w0, len * lw, doc), mix(h0, q === 0 ? H * .06 : H * .032, doc));
+    }
+  }
+
+  person(x, u, v, s) {
+    x.beginPath();
+    x.arc(u, v - s * .3, s * .2, 0, 7);
+    x.moveTo(u + s * .38, v + s * .38);
+    x.arc(u, v + s * .38, s * .38, 0, Math.PI, true);
+    x.closePath();
+    x.fill();
+  }
+
+  mensch(x, t) {
+    const { W, H } = this, u = W / 2, v = H / 2;
+    this.bg(x, K);
+    const p = out(seg(t, .25, .95)), sp = t * .5, r = H * .335, d = mix(W * .62, H * .16, p);
+    x.save();
+    x.globalCompositeOperation = 'lighter';
+    [R, G, B].forEach((c, k) => {
+      const a = -Math.PI / 2 - k * Math.PI * 2 / 3 + (sp - 1) * (1 - io(seg(t, .6, 1.5)));
+      x.fillStyle = c;
+      x.beginPath(); x.arc(u + Math.cos(a) * d, v + Math.sin(a) * d, r, 0, 7); x.fill();
+    });
+    x.restore();
+    const g = io(seg(t, 1.6, 2.1));
+    if (g > 0) { x.fillStyle = B; x.beginPath(); x.arc(u, v, g * Math.hypot(W, H) / 2 * 1.02, 0, 7); x.fill(); }
+    const m = out(seg(t, .95, 1.35)), size = mix(H * .3, H * .86, g) * m;
+    x.fillStyle = g > .12 ? Wt : K;
+    if (m > 0) this.person(x, u, v + size * .06, size);
+    const e = out(seg(t, 1.95, 2.45));
+    if (e <= 0) return;
+    const room = W / 2 - H * .37 - W * .05, rows = [['FÜR', 'DICH'], ['GE-', 'BAUT']];
+    x.font = this.font(200);
+    const all = rows.flat().map((w) => x.measureText(w).width), cap = x.measureText('H').actualBoundingBoxAscent;
+    const f = Math.min(room / Math.max(...all), H * .36 / cap), ch = cap * f, gap = H * .07;
+    x.font = this.font(200 * f);
+    x.textBaseline = 'alphabetic';
+    for (let b = 0; b < 2; b++) {
+      const y = v + (b ? gap / 2 + ch : -gap / 2);
+      x.textAlign = 'left';
+      x.fillText(rows[0][b], W * .03 - (1 - e) * W * .5, y);
+      x.textAlign = 'right';
+      x.fillText(rows[1][b], W * .97 + (1 - e) * W * .5, y);
+    }
+    x.textAlign = 'left';
+  }
+
+  logo(x, t) {
+    const { W, H } = this;
+    this.bg(x, K);
+    if (!this.pp) this.pp = [
+      ['M60 208H0V0H298.2C366.6 0 480-2 480 70.5 480 143 363.7 141 298.2 141H60ZM60 101V40H298.2C332.6 41.2 420 38 420 70.5 420 103 335.9 102.2 298.2 101Z', -1, 0],
+      ['M527 0V208H467V0Z', 0, -1],
+      ['M1043 0 834.8 104 1043 208H929.4L778 132.4 626.6 208H513L721.2 104 513 0H626.6L778 75.6 929.4 0Z', 1, 0]
+    ].map((a) => [new Path2D(a[0]), a[1], a[2]]);
+    const s = W * .84 / 1043, x0 = W * .08, y0 = (H - 208 * s) / 2;
+    const e = io(seg(t, 1.98, 2.38));
+    this.pp.forEach((l, k) => {
+      const p = out(seg(t, .5 + k * .14, 1.05 + k * .14));
+      x.save();
+      x.translate(x0 + l[1] * (1 - p) * W * 1.1, y0 + l[2] * (1 - p) * H * 1.1 + (k % 2 ? -1 : 1) * e * H * 1.05);
+      x.scale(s, s);
+      x.fillStyle = p < 1 ? [B, G, R][k] : Wt;
+      x.fill(l[0], 'evenodd');
+      x.restore();
+    });
+  }
+
+  renderVals() {
+    return {
+      cv: this.setCv, i0: this.set[0], i1: this.set[1], i2: this.set[2], i3: this.set[3],
+      toggle: this.toggle, knopf: this.steht() ? 'none' : 'flex',
+      label: this.state.on ? 'Animation anhalten' : 'Animation abspielen',
+      icon: this.state.on ? 'M3 1h4v16H3zM11 1h4v16h-4z' : 'M3 1 17 9 3 17z'
+    };
+  }
+}
+</script>
+</body>
+</html>
