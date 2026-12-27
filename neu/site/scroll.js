@@ -45,8 +45,10 @@
       });
     }
 
-    /* Kacheln klappen in 3D an ihren Platz */
-    $$('[data-kipp]').forEach((e, i) => rein(e, (p) => { const r = 1 - mag(p); e.style.transform = r ? `translate3d(0,${r * 110}px,${-r * 220}px) rotateX(${-r * 34}deg)` : ''; e.style.opacity = mix(.0, 1, seg(p, 0, .35)); }, .42, (i % 3) * .05));
+    /* Bilder kommen ruhig von unten */
+    $$('[data-kommt]').forEach((e, i) => rein(e, (p) => { const q = 1 - Math.pow(1 - p, 3); e.style.transform = q < 1 ? `translate3d(0,${(1 - q) * 48}px,0)` : ''; e.style.opacity = q; }, .3));
+    /* Trenner: die Linie zieht nach rechts, die Form dockt am Rand an */
+    $$('[data-trenner]').forEach((e) => { const l = $('span', e), f = $('svg', e); rein(e, (p) => { const q = mag(p); l.style.transform = q < 1 ? `scaleX(${q})` : ''; f.style.transform = q < 1 ? `translate3d(${(q - 1) * l.offsetWidth}px,0,0)` : ''; }, .5, .05); });
 
     /* Video: ein Pfeil schneidet zur nächsten Szene */
     {
@@ -71,22 +73,12 @@
       }, .62);
     }
     /* Projekte setzen sich aus Pixeln zusammen */
-    $$('.projekte figure, .stories figure').forEach((f, n) => {
-      const c = document.createElement('canvas'), S = n ? 8 : 16, Z = 10, x = c.getContext('2d'); c.width = S * 8; c.height = Z * 8; c.style.imageRendering = 'pixelated'; f.append(c);
+    $$('.projekte figure').forEach((f, n) => {
+      const c = document.createElement('canvas'), S = 16, Z = 10, x = c.getContext('2d'); c.width = S * 8; c.height = Z * 8; c.style.imageRendering = 'pixelated'; f.append(c);
       const r = Array.from({ length: S * Z }, (_, i) => { const z = Math.sin(i * 127.1 + n * 311.7) * 43758.5453; return (z - Math.floor(z)) * .55 + (1 - Math.floor(i / S) / Z) * .4; });
-      rein(f, (p) => { x.clearRect(0, 0, c.width, c.height); r.forEach((d, i) => { if (p >= d + .05) return; x.fillStyle = p > d - .06 ? '#80ff00' : '#000'; x.fillRect(i % S * 8, Math.floor(i / S) * 8, 8, 8); }); f.style.background = p < .05 ? '#000' : ''; }, .62);
+      rein(f, (p) => { x.clearRect(0, 0, c.width, c.height); r.forEach((d, i) => { if (p >= d + .05) return; x.fillStyle = '#000'; x.fillRect(i % S * 8, Math.floor(i / S) * 8, 8, 8); }); f.style.background = p < .05 ? '#000' : ''; }, .62);
     });
 
-    /* Drei Lichtkreise ziehen sich an */
-    {
-      const s = $('.licht'), k = $$('b', s), h = $('h2', s);
-      rein(s, (p) => k.forEach((e) => { e.style.opacity = seg(p, .15, .5); }), .8);
-      fest(s, (p) => {
-        const nah = mag(seg(p, 0, .34)), gross = mag(seg(p, .48, .82)), w0 = (1 - nah) * -1.1, R0 = Math.min(H * .44, W * .52);
-        [Math.PI * 5 / 6, -Math.PI / 2, Math.PI / 6].forEach((a, i) => { const d = mix(Math.min(Math.max(W, H) * .36, H * .5), R0 * .29, nah); k[i].style.transform = `translate3d(${Math.cos(a + w0) * d}px,${Math.sin(a + w0) * d}px,0) scale(${mix(mix(.55, 1, nah), 0, gross)})`; k[i].style.visibility = gross < 1 ? '' : 'hidden'; });
-        dock(h, seg(p, .54, .86)); h.style.opacity = seg(p, .6, .74);
-      });
-    }
     /* Beispiel: Sprache wird Bericht */
     {
       const s = $('.demo'), w = zerlegen($('blockquote', s)), z = $$('dl div', s), b = $('.bericht', s);
@@ -174,7 +166,7 @@
     l.animate([{ transform: 'translateX(-60%)', opacity: 0 }, { transform: 'none', opacity: 1 }], m); r.animate([{ transform: 'translateX(60%)', opacity: 0 }, { transform: 'none', opacity: 1 }], m);
   };
   /* Sprungziel. Bei stehenden Szenen dorthin, wo die Überschrift schon angedockt ist. */
-  const platz = (n) => { const e = n && n !== 'start' && document.getElementById(n); if (!e) return 0; const q = e.getBoundingClientRect(); return q.top + scrollY + (e.classList.contains('licht') && !ruhig ? (q.height - H) * .9 : 0); };
+  const platz = (n) => { const e = n && n !== 'start' && document.getElementById(n); if (!e) return 0; const q = e.getBoundingClientRect(); return q.top + scrollY + (e.classList.contains('trenner') || n === 'ki' ? parseFloat(getComputedStyle(e).paddingTop) - 130 : 0); };
   let offen = 'start';
   const setze = (n, anker) => {
     offen = n; for (const k in seiten) seiten[k].hidden = k !== n;

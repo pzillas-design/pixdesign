@@ -45,7 +45,7 @@
 <link rel="preload" href="font/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Google Sans Flex';font-weight:1 1000;font-stretch:25% 151%;font-display:swap;src:url(font/google-sans-flex.woff2) format('woff2')}
-:root{color-scheme:dark;--rot:#ff0000;--gruen:#80ff00;--blau:#1400ff;--rand:clamp(20px,2.2vw,40px);--luft:clamp(96px,13vw,220px)}
+:root{color-scheme:dark;--rot:#ff0000;--gruen:#80ff00;--blau:#1400ff;--rand:clamp(20px,2.2vw,40px);--luft:clamp(120px,16vw,290px)}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:clip}main,footer{overflow-x:clip}
 body{margin:0;background:#000;color:#fff;font:400 clamp(17px,1.4vw,21px)/1.45 'Google Sans Flex','Helvetica Neue',Arial,sans-serif;overflow-x:clip}
@@ -65,11 +65,15 @@ h3{font-weight:850;font-stretch:151%;line-height:1.08;font-size:clamp(22px,2.4vw
 .knopf{display:inline-flex;align-items:center;gap:14px;min-height:60px;padding:0 30px;background:var(--gruen);color:#000;font:600 18px/1 'Google Sans Flex',Arial,sans-serif;text-decoration:none;border:0;cursor:pointer}
 .knopf svg{width:16px;height:16px;transition:transform .35s cubic-bezier(.7,0,1,.6)}
 .knopf:hover svg{transform:translateX(6px)}
+.trenner{display:flex;align-items:center;gap:clamp(14px,1.6vw,28px);padding-top:var(--luft);padding-bottom:clamp(56px,7vw,130px);font-weight:500;font-size:clamp(18px,1.5vw,24px);line-height:1;letter-spacing:-.015em}
+.trenner span{flex:1;height:1px;background:#6b6b6b;transform-origin:0 0}
+.trenner svg{flex:none;width:clamp(16px,1.4vw,22px);height:auto}
 .szene{position:relative}
 .buehne{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .voll{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(min-width:821px){.kapitel .gross,.linse .gross,footer .gross{font-size:calc(72cqi/var(--n))}}
 </style>
 </head>
 <body>
@@ -131,13 +135,15 @@ h3{font-weight:850;font-stretch:151%;line-height:1.08;font-size:clamp(22px,2.4vw
 </section>
 
 <style>
-.intro{padding-block:var(--luft);display:grid;gap:clamp(36px,4vw,64px);justify-items:start}
+.intro{padding-top:var(--luft);display:grid;gap:clamp(36px,4vw,64px);justify-items:start}
 .intro h1{font-weight:500;font-size:clamp(30px,5.2vw,88px);line-height:1.12;letter-spacing:-.015em;max-width:17em;text-wrap:balance}
 </style>
 <section class="intro rand">
   <h1 data-woerter>Ich bin Michael. Ich fotografiere, filme und gestalte in Frankfurt. Und ich baue Werkzeuge, die Betrieben Arbeit abnehmen.</h1>
   <a class="knopf" href="#kontakt">Erzähl mir, was du vorhast <svg viewBox="0 0 56 56" fill="currentColor" aria-hidden="true"><use href="#weiter"/></svg></a>
 </section>
+
+<div class="trenner rand" data-trenner id="foto"><b style="font-weight:inherit">Fotos</b><span></span><svg viewBox="0 0 56 56" fill="#1400ff" aria-hidden="true"><circle cx="28" cy="28" r="28"/></svg></div>
 
 <style>
 .linse{height:380vh}
@@ -146,7 +152,7 @@ h3{font-weight:850;font-stretch:151%;line-height:1.08;font-size:clamp(22px,2.4vw
 .linse p{position:absolute;left:var(--rand);bottom:clamp(28px,4vw,56px);right:var(--rand);max-width:24em;font-size:clamp(20px,2.1vw,32px);font-weight:600;line-height:1.3;text-shadow:0 0 24px rgb(0 0 0/.7)}
 .linse .grund{background:linear-gradient(transparent 55%,rgb(0 0 0/.62))}
 </style>
-<section class="szene linse" id="foto">
+<section class="szene linse">
   <div class="buehne">
     <div class="zeile"><h2 class="gross" style="--n:11.82;--f:var(--blau)"><span>Bright</span> <span>shots<i></i></span></h2></div>
     <div class="ring"></div>
@@ -158,30 +164,25 @@ h3{font-weight:850;font-stretch:151%;line-height:1.08;font-size:clamp(22px,2.4vw
 </section>
 
 <style>
-.kacheln{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:17vw;perspective:1400px;overflow:clip}
-.kacheln img,.kacheln svg{width:100%;height:100%;object-fit:cover}
-.kacheln .gr{grid-area:span 2/span 2}.kacheln .br{grid-column:span 2}
-.mehr{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:clamp(28px,3.4vw,56px);text-decoration:none;font-weight:900;font-stretch:151%;font-size:clamp(22px,4.4vw,74px);line-height:1.05}
-.mehr svg{flex:none;width:clamp(36px,5.4vw,88px);height:auto;transition:transform .4s cubic-bezier(.7,0,.95,.5)}
+.kacheln{display:grid;grid-template-columns:7fr 5fr;gap:var(--rand);padding:clamp(72px,8vw,150px) var(--rand) 0}
+.kacheln img{width:100%;height:clamp(200px,38vw,680px);object-fit:cover}
+.mehr{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:clamp(32px,3.4vw,60px);text-decoration:none;font-weight:500;letter-spacing:-.015em;font-size:clamp(22px,2.4vw,40px);line-height:1.1}
+.mehr svg{flex:none;width:clamp(24px,2.2vw,36px);height:auto;transition:transform .4s cubic-bezier(.7,0,.95,.5)}
 .mehr:hover svg{transform:translateX(-18px) scale(1.12)}
-@media(max-width:700px){.kacheln{grid-template-columns:repeat(2,1fr);grid-auto-rows:42vw}}
+@media(max-width:700px){.kacheln{grid-template-columns:1fr}.kacheln img{height:62vw}}
 </style>
 <section aria-label="Auswahl Fotografie">
   <div class="kacheln">
-    <img class="gr" data-kipp src="img/foto-10.jpg" alt="Luftbild von Frankfurt mit dem Europaturm" loading="lazy">
-    <svg data-kipp viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#1400ff"/></svg>
-    <img data-kipp src="img/foto-5.jpg" alt="Heller Essbereich mit rundem Tisch und Holztreppe" loading="lazy">
-    <img class="br" data-kipp src="img/foto-9.jpg" alt="Wohnzimmer mit Glasfront und grauem Sofa" loading="lazy">
-    <img data-kipp src="img/foto-1.jpg" alt="Portrait eines Mannes mit Brille und schwarzem Hemd" style="object-position:50% 22%" loading="lazy">
-    <svg data-kipp viewBox="0 0 56 56" preserveAspectRatio="none" fill="#1400ff" aria-hidden="true"><use href="#weiter"/></svg>
-    <img class="gr" data-kipp src="img/foto-12.jpg" alt="Vier Gäste lachen bei einer Veranstaltung in die Kamera" style="object-position:50% 20%" loading="lazy">
-    <img class="br" data-kipp src="img/foto-4.jpg" alt="Wohnzimmer mit Ledersessel und Terrakottaboden" loading="lazy">
+    <img data-kommt src="img/foto-9.jpg" alt="Wohnzimmer mit Glasfront und grauem Sofa" loading="lazy">
+    <img data-kommt src="img/foto-12.jpg" alt="Vier Gäste lachen bei einer Veranstaltung in die Kamera" style="object-position:50% 20%" loading="lazy">
   </div>
   <a class="mehr rand" href="#fotografie">Alle Fotos ansehen <svg viewBox="0 0 56 56" fill="#1400ff" aria-hidden="true"><use href="#weiter"/></svg></a>
 </section>
 
+<div class="trenner rand" data-trenner id="video"><b style="font-weight:inherit">Videos</b><span></span><svg viewBox="0 0 56 56" fill="#f00" aria-hidden="true"><use href="#weiter"/></svg></div>
+
 <style>
-.kapitel{padding-top:var(--luft);padding-bottom:clamp(40px,4.6vw,80px);display:grid;gap:clamp(24px,3vw,48px)}
+.kapitel{padding-bottom:clamp(56px,7vw,130px);display:grid;gap:clamp(24px,3vw,48px)}
 .schnitt{height:560vh}
 .schnitt .film-bild{align-items:end;isolation:isolate}
 .schnitt .film-bild::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgb(0 0 0/.8))}
@@ -196,7 +197,7 @@ h3{font-weight:850;font-stretch:151%;line-height:1.08;font-size:clamp(22px,2.4vw
 .schnitt a:hover{text-decoration:underline;text-underline-offset:6px}
 @media(max-width:700px){.schnitt article{grid-template-columns:1fr;align-content:center;gap:28px}.schnitt .film-bild{align-content:end}.schnitt article div{padding:0 var(--rand)}}
 </style>
-<section class="kapitel rand" id="video">
+<section class="kapitel rand">
   <div class="zeile"><h2 class="gross" data-dock style="--n:11.74;--f:var(--rot)"><span>Smooth</span> <span>cuts<i></i></span></h2></div>
   <p class="text">Imagefilme, Reportagen, Recruiting. Vom Konzept über den Dreh bis zu Schnitt und Animation.</p>
 </section>
@@ -239,15 +240,19 @@ h3{font-weight:850;font-stretch:151%;line-height:1.08;font-size:clamp(22px,2.4vw
 .projekte a:hover .knopf svg{transform:translateX(6px)}
 @media(max-width:700px){.projekte{grid-template-columns:1fr}.projekte a:nth-child(odd):not(.haupt){margin-top:0}.projekte .haupt figure{aspect-ratio:4/3}.projekte .haupt div{grid-template-columns:1fr;justify-items:start}}
 </style>
+<div class="trenner rand" data-trenner id="uxui"><b style="font-weight:inherit">Design</b><span></span><svg viewBox="0 0 56 56" fill="#80ff00" aria-hidden="true"><path d="M0 0H56V56H0Z"/></svg></div>
+
 <style>
-.projekte{padding-bottom:clamp(56px,6.4vw,110px)}
-.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(40px,4.6vw,80px) var(--rand);padding-bottom:var(--luft)}
+.projekte{padding-bottom:clamp(72px,8vw,150px)}
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(56px,6.4vw,120px) clamp(20px,3vw,56px)}
 .stories button{display:grid;gap:6px;align-content:start;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .stories figure{position:relative;margin:0 0 14px;aspect-ratio:4/5;overflow:hidden;background:#111}
 .stories img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.7,0,.9,.6)}
 .stories button:hover img{transform:scale(1.05)}
 .stories canvas{position:absolute;inset:0;width:100%;height:100%}
 .stories figure::after{content:"";position:absolute;inset:0 0 auto;height:72px;background:linear-gradient(rgb(0 0 0/.55),transparent)}
+.stories i,.stories figure::after{opacity:0;transition:opacity .15s}
+@media(hover:hover){.stories button:hover i,.stories button:hover figure::after{opacity:1}}.stories button:focus-visible i,.stories button:focus-visible figure::after{opacity:1}
 .stories i{position:absolute;z-index:1;inset:14px 14px auto;display:flex;gap:6px}
 .stories i b{flex:1;height:4px;background:rgb(255 255 255/.55)}.stories i b:first-child{background:var(--gruen)}
 .stories strong{font-weight:850;font-stretch:151%;font-size:clamp(17px,2vw,32px);line-height:1.1}
@@ -272,7 +277,7 @@ h3{font-weight:850;font-stretch:151%;line-height:1.08;font-size:clamp(22px,2.4vw
 .story .zone:focus-visible{outline-offset:-4px}.story .zone:focus-visible svg{opacity:1}
 @media(hover:hover){.story .zone:hover svg{opacity:1}.story .unter{min-height:7em}}
 </style>
-<section class="kapitel rand" id="uxui">
+<section class="kapitel rand">
   <div class="zeile"><h2 class="gross" id="crispy" style="--n:11.64;--f:var(--gruen)"><span>Crispy&nbsp;</span><span>pix</span><span>els</span><i></i></h2></div>
   <p class="text">Webseiten, Apps und KI-Werkzeuge, die man ohne Anleitung versteht.</p>
 </section>
@@ -280,28 +285,23 @@ h3{font-weight:850;font-stretch:151%;line-height:1.08;font-size:clamp(22px,2.4vw
   <a class="haupt" href="https://expose.ae"><figure><img src="img/expose-web.jpg" alt="Startseite von exposé: ein Wohnraum mit eingezeichneten Änderungen"></figure><div><h3>exposé</h3><p class="text">Mein eigenes Produkt. Immobilienfotos bearbeiten, indem man einzeichnet, was anders werden soll.</p><span class="knopf">expose.ae öffnen <svg viewBox="0 0 56 56" fill="currentColor" aria-hidden="true"><use href="#weiter"/></svg></span></div></a>
 </section>
 <section class="stories rand" aria-label="Weitere Projekte">
-  <button type="button" data-story="leasehub"><figure><img src="img/projekte/leasehub-1.jpg" alt="" style="object-position:0 0" loading="lazy"><i aria-hidden="true"><b></b><b></b><b></b></i></figure><strong>Leasehub</strong><span>Software für Leasingverträge</span></button>
-  <button type="button" data-story="tososto"><figure><img src="img/projekte/tososto-1.jpg" alt="" style="object-position:50% 0" loading="lazy"><i aria-hidden="true"><b></b><b></b><b></b></i></figure><strong>Tososto</strong><span>Plattform für nachhaltiges Bauen</span></button>
-  <button type="button" data-story="600kids"><figure><img src="img/projekte/600kids-1.jpg" alt="" style="object-position:18% 50%" loading="lazy"><i aria-hidden="true"><b></b><b></b><b></b></i></figure><strong>600kids</strong><span>Webseite für eine Hilfsorganisation</span></button>
-  <button type="button" data-story="wassertechnik"><figure><img src="img/projekte/wassertechnik-2.jpg" alt="" style="object-position:50% 0" loading="lazy"><i aria-hidden="true"><b></b><b></b><b></b></i></figure><strong>Techniker-App</strong><span>Einsätze planen, Berichte schreiben</span></button>
-  <button type="button" data-story="crewting"><figure><img src="img/projekte/crewting-2.jpg" alt="" style="object-position:62% 50%" loading="lazy"><i aria-hidden="true"><b></b><b></b><b></b></i></figure><strong>Crewting</strong><span>App für Teams, die sich selten sehen</span></button>
-  <button type="button" data-story="pms-manager"><figure><img src="img/projekte/pms-manager-1.jpg" alt="" style="object-position:62% 20%" loading="lazy"><i aria-hidden="true"><b></b><b></b><b></b></i></figure><strong>PMS Manager</strong><span>Server und Skripte verwalten</span></button>
+  <button type="button" data-kommt data-story="leasehub"><figure><img src="img/projekte/leasehub-1.jpg" alt="" style="object-position:0 0" loading="lazy"><i aria-hidden="true"><b></b><b></b><b></b></i></figure><strong>Leasehub</strong><span>Software für Leasingverträge</span></button>
+  <button type="button" data-kommt data-story="tososto"><figure><img src="img/projekte/tososto-1.jpg" alt="" style="object-position:50% 0" loading="lazy"><i aria-hidden="true"><b></b><b></b><b></b></i></figure><strong>Tososto</strong><span>Plattform für nachhaltiges Bauen</span></button>
+  <button type="button" data-kommt data-story="600kids"><figure><img src="img/projekte/600kids-1.jpg" alt="" style="object-position:18% 50%" loading="lazy"><i aria-hidden="true"><b></b><b></b><b></b></i></figure><strong>600kids</strong><span>Webseite für eine Hilfsorganisation</span></button>
+  <button type="button" data-kommt data-story="wassertechnik"><figure><img src="img/projekte/wassertechnik-2.jpg" alt="" style="object-position:50% 0" loading="lazy"><i aria-hidden="true"><b></b><b></b><b></b></i></figure><strong>Techniker-App</strong><span>Einsätze planen, Berichte schreiben</span></button>
+  <button type="button" data-kommt data-story="crewting"><figure><img src="img/projekte/crewting-2.jpg" alt="" style="object-position:62% 50%" loading="lazy"><i aria-hidden="true"><b></b><b></b><b></b></i></figure><strong>Crewting</strong><span>App für Teams, die sich selten sehen</span></button>
+  <button type="button" data-kommt data-story="pms-manager"><figure><img src="img/projekte/pms-manager-1.jpg" alt="" style="object-position:62% 20%" loading="lazy"><i aria-hidden="true"><b></b><b></b><b></b></i></figure><strong>PMS Manager</strong><span>Server und Skripte verwalten</span></button>
 </section>
 
 <style>
-.licht{height:290vh}
-.licht .buehne{display:grid;place-items:center;isolation:isolate}
-.licht b{position:absolute;left:50%;top:50%;width:min(44svh,52vw);aspect-ratio:1;margin:calc(min(44svh,52vw)/-2);border-radius:50%;mix-blend-mode:screen}
-.licht .zeile{position:absolute;inset:0 var(--rand);display:grid;align-content:center;z-index:2}
-.nervt{padding-block:clamp(40px,5vw,90px) var(--luft);display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,90px);align-items:end}
+.nervt{padding-block:var(--luft) clamp(56px,7vw,130px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,90px);align-items:end}
 .nervt h3{font-size:clamp(30px,5vw,86px);line-height:1.02}
 .nervt div{display:grid;gap:22px;justify-items:start}
 @media(max-width:820px){.nervt{grid-template-columns:1fr}}
 .demo{height:260vh}
 .demo .buehne{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,90px);align-items:center;padding-inline:var(--rand)}
 .ton{display:flex;align-items:center;gap:1.4%;height:clamp(80px,16svh,170px);margin-bottom:clamp(20px,3vw,44px)}
-.ton span{flex:1;background:var(--rot)}
-.ton span:nth-child(3n+2){background:var(--gruen)}.ton span:nth-child(3n){background:#3d2bff}
+.ton span{flex:1;background:var(--gruen)}
 .demo blockquote{margin:0 0 20px;font-weight:300;font-size:clamp(21px,2.5vw,42px);line-height:1.34}
 .demo small{font-size:15px;color:#b8b8b8}
 .bericht{background:#fff;color:#000;padding:clamp(20px,2.8vw,48px)}
@@ -310,17 +310,12 @@ h3{font-weight:850;font-stretch:151%;line-height:1.08;font-size:clamp(22px,2.4vw
 .bericht dl div{display:grid;grid-template-columns:6em 1fr;padding:clamp(9px,1.1vw,16px) 0;border-top:1px solid #000}
 .bericht dt{color:#595959}.bericht dd{margin:0;font-weight:600}
 @media(max-width:820px){.demo .buehne{grid-template-columns:1fr;align-content:center}.ton{height:64px}}
-.schritte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:64px var(--rand);padding-block:var(--luft)}
+.schritte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:64px var(--rand);padding-block:var(--luft) 0}
 .schritte svg{width:clamp(88px,9vw,150px);height:auto;margin-bottom:34px}
 .schritte h3{margin-bottom:12px}
 .schritte p{max-width:24em}
 </style>
-<section class="szene licht" id="ki">
-  <div class="buehne"><b style="background:#80ff00"></b><b style="background:#f00"></b><b style="background:#1400ff"></b>
-    <div class="zeile"><h2 class="gross" style="--n:14.98"><span>Was nervt</span> <span>euch?</span></h2></div>
-  </div>
-</section>
-<section class="nervt rand">
+<section class="nervt rand" id="ki">
   <h3>KI, die euch Arbeit abnimmt</h3>
   <div><p class="text">Berichte abtippen, Angebote schreiben, Unterlagen sortieren. Ich schaue mir an, wie ihr arbeitet, und baue euch ein Werkzeug, das euch das abnimmt.</p><p>Wo eure Daten liegen, klären wir, bevor es losgeht.</p><a class="knopf" href="#kontakt">Erzähl mir von deinem Betrieb <svg viewBox="0 0 56 56" fill="currentColor" aria-hidden="true"><use href="#weiter"/></svg></a></div>
 </section>
@@ -331,16 +326,18 @@ h3{font-weight:850;font-stretch:151%;line-height:1.08;font-size:clamp(22px,2.4vw
   </div>
 </section>
 <section class="schritte rand" aria-label="Ablauf">
-  <div data-form><svg viewBox="0 0 56 56" fill="#1400ff" aria-hidden="true"><path fill-rule="evenodd" d="M0 0H56V56H0ZM28 0A28 28 0 1 0 28 56A28 28 0 1 0 28 0Z"/></svg><h3>Zuschauen</h3><p>Ich bin einen halben Tag bei euch im Betrieb. Danach wisst ihr, was sich lohnt. Und was nicht.</p></div>
-  <div data-form><svg viewBox="0 0 56 56" fill="#f00" aria-hidden="true"><use href="#weiter"/></svg><h3>Ausprobieren</h3><p>Ein Prototyp für ein einziges Problem, zum Festpreis. Ihr testet ihn im Alltag.</p></div>
+  <div data-form><svg viewBox="0 0 56 56" fill="#80ff00" aria-hidden="true"><path fill-rule="evenodd" d="M0 0H56V56H0ZM28 0A28 28 0 1 0 28 56A28 28 0 1 0 28 0Z"/></svg><h3>Zuschauen</h3><p>Ich bin einen halben Tag bei euch im Betrieb. Danach wisst ihr, was sich lohnt. Und was nicht.</p></div>
+  <div data-form><svg viewBox="0 0 56 56" fill="#80ff00" aria-hidden="true"><use href="#weiter"/></svg><h3>Ausprobieren</h3><p>Ein Prototyp für ein einziges Problem, zum Festpreis. Ihr testet ihn im Alltag.</p></div>
   <div data-form><svg viewBox="0 0 56 56" fill="#80ff00" aria-hidden="true"><path d="M4 0H20V56H4ZM36 0H52V56H36Z"/></svg><h3>Einführen</h3><p>Ich baue es fertig und zeige es eurem Team. So einfach, dass es jeder benutzt.</p></div>
 </section>
 
+<div class="trenner rand" data-trenner><b style="font-weight:inherit">Kunden</b><span></span><svg viewBox="0 0 56 56" fill="#fff" aria-hidden="true"><path d="M0 0H56V56H0Z"/></svg></div>
+
 <style>
-.stimmen{padding-bottom:var(--luft);display:grid;gap:clamp(56px,7vw,120px)}
+.stimmen{display:grid;gap:clamp(56px,7vw,120px)}
 .stimmen figure{margin:0;display:grid;gap:22px}
 .stimmen blockquote{margin:0;font-weight:500;font-size:clamp(20px,2vw,32px);line-height:1.34;text-wrap:pretty}
-.stimmen>figure blockquote{font-weight:850;font-stretch:151%;font-size:clamp(28px,5vw,86px);line-height:1.1;text-wrap:balance}
+.stimmen>figure blockquote{letter-spacing:-.015em;max-width:15em;font-size:clamp(30px,5.2vw,88px);line-height:1.12;text-wrap:balance}
 .stimmen .zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:48px clamp(32px,6vw,110px)}
 </style>
 <section class="stimmen rand" aria-label="Kundenstimmen">
@@ -478,7 +475,7 @@ h3{font-weight:850;font-stretch:151%;line-height:1.08;font-size:clamp(22px,2.4vw
 </main>
 
 <style>
-footer{padding-block:clamp(40px,5vw,90px) 28px;overflow:clip}
+footer{padding-block:0 28px;overflow:clip}
 footer .post{display:flex;flex-wrap:wrap;align-items:center;gap:16px 36px;margin-block:clamp(24px,3vw,48px) clamp(64px,9vw,160px)}
 footer .post a{font-size:clamp(24px,3.4vw,58px);font-weight:400;text-underline-offset:.16em;text-decoration-thickness:2px}
 footer .logo{width:100%;height:auto;overflow:visible}
@@ -488,6 +485,7 @@ footer .fuss div{display:flex;flex-wrap:wrap;gap:0 28px;padding:0}
 footer .fuss a{padding:10px 0;text-decoration:none}footer .fuss a:hover{text-decoration:underline;text-underline-offset:5px}
 </style>
 <footer id="kontakt" class="rand">
+  <div class="trenner" data-trenner><b style="font-weight:inherit">Kontakt</b><span></span><svg viewBox="0 0 56 56" fill="#fff" aria-hidden="true"><circle cx="28" cy="28" r="28"/></svg></div>
   <div class="zeile"><h2 class="gross" data-dock style="--n:15.75"><span>Was hast</span> <span>du vor?</span></h2></div>
   <div class="post"><a href="mailto:pzillas2@gmail.com">pzillas2@gmail.com</a><button class="knopf" id="kopie" type="button">Adresse kopieren</button></div>
   <svg class="logo" id="logo" viewBox="0 0 1043 209" fill="#fff" role="img" aria-label="PIX"><path fill-rule="evenodd" d="M60 208H0V0H298.2C366.6 0 480-2 480 70.5 480 143 363.7 141 298.2 141H60ZM60 101V40H298.2C332.6 41.2 420 38 420 70.5 420 103 335.9 102.2 298.2 101Z"/><path d="M527 0V208H467V0Z"/><path fill-rule="evenodd" d="M1043 0 834.8 104 1043 208H929.4L778 132.4 626.6 208H513L721.2 104 513 0H626.6L778 75.6 929.4 0Z"/></svg>
