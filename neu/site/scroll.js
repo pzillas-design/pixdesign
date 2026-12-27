@@ -71,8 +71,8 @@
       }, .62);
     }
     /* Projekte setzen sich aus Pixeln zusammen */
-    $$('.projekte figure').forEach((f, n) => {
-      const c = document.createElement('canvas'), S = 16, Z = 10, x = c.getContext('2d'); c.width = S * 8; c.height = Z * 8; c.style.imageRendering = 'pixelated'; f.append(c);
+    $$('.projekte figure, .stories figure').forEach((f, n) => {
+      const c = document.createElement('canvas'), S = n ? 8 : 16, Z = 10, x = c.getContext('2d'); c.width = S * 8; c.height = Z * 8; c.style.imageRendering = 'pixelated'; f.append(c);
       const r = Array.from({ length: S * Z }, (_, i) => { const z = Math.sin(i * 127.1 + n * 311.7) * 43758.5453; return (z - Math.floor(z)) * .55 + (1 - Math.floor(i / S) / Z) * .4; });
       rein(f, (p) => { x.clearRect(0, 0, c.width, c.height); r.forEach((d, i) => { if (p >= d + .05) return; x.fillStyle = p > d - .06 ? '#80ff00' : '#000'; x.fillRect(i % S * 8, Math.floor(i / S) * 8, 8, 8); }); f.style.background = p < .05 ? '#000' : ''; }, .62);
     });
@@ -163,8 +163,8 @@
   { const t = $('#ton'); for (let i = 0; i < 24; i++) { const b = document.createElement('span'); b.style.height = 18 + Math.abs(Math.sin(i * 1.7 + .6)) * 82 + '%'; t.append(b); if (!ruhig) b.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.3)' }, { transform: 'scaleY(1)' }], { duration: 900 + i % 5 * 140, iterations: Infinity, easing: 'ease-in-out' }); } }
 
   /* Seitenwechsel: die blaue Linse schließt und öffnet sich */
-  const seiten = { start: $('#seite-start'), fotografie: $('#seite-fotografie'), filme: $('#seite-filme') }, blende = $('#blende');
-  const titel = { start: 'PIX Michael Pzillas', fotografie: 'Fotografie, PIX', filme: 'Video, PIX' }, farbe = { start: '#000', fotografie: 'var(--blau)', filme: 'var(--rot)' };
+  const seiten = { start: $('#seite-start'), fotografie: $('#seite-fotografie'), filme: $('#seite-filme'), impressum: $('#seite-impressum') }, blende = $('#blende');
+  const titel = { start: 'PIX Michael Pzillas', fotografie: 'Fotos, PIX', filme: 'Videos, PIX', impressum: 'Impressum, PIX' }, farbe = { start: '#000', fotografie: 'var(--blau)', filme: 'var(--rot)', impressum: '#fff' };
   const auftritt = (w) => {
     const a = $('[data-auftritt]', w); if (ruhig || !a) return;
     const D = Math.hypot(W, H) / 2 + 2, o = { duration: 1100, easing: 'cubic-bezier(.75,0,.85,.7)', fill: 'backwards' }, h = H / 2;
@@ -181,7 +181,7 @@
     document.title = titel[n]; messen(); scrollTo(0, platz(anker)); ist = scrollY; zeichne(true); kopf.classList.remove('weg'); aktiv(); auftritt(seiten[n]);
   };
   /* Menü: der Punkt, bei dem man gerade ist, wird breit */
-  const punkte = $$('#nav a'), orte = [['foto', '#fotografie'], ['video', '#filme'], ['uxui', '#uxui'], ['gebaut', '#gebaut'], ['kontakt', '#kontakt']];
+  const punkte = $$('#nav a'), orte = [['foto', '#fotografie'], ['video', '#filme'], ['uxui', '#uxui'], ['kontakt', '#kontakt']];
   const aktiv = () => {
     let z = offen === 'start' ? '' : '#' + offen;
     for (const [id, ziel] of orte) { const e = document.getElementById(id); if (e.getClientRects().length && e.getBoundingClientRect().top < H * .5) z = ziel; }

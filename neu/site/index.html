@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PIX Michael Pzillas</title>
 <meta name="claude:search" content="Portfolio-Webseite von PIX, Michael Pzillas, Frankfurt: Fotografie, Video, UX/UI und individuell gebaute Werkzeuge für Betriebe. Schwarze Seite mit blauen, roten und grünen Akzenten, animiertem Film am Anfang und Szenen, die sich beim Scrollen aufbauen. Mit Unterseiten Fotografie und Video.">
-<meta name="description" content="PIX ist Michael Pzillas aus Frankfurt: Fotografie, Video, UX/UI und Werkzeuge, die für dich gebaut werden.">
+<meta name="description" content="PIX ist Michael Pzillas aus Frankfurt: Fotografie, Video, UX/UI und KI-Werkzeuge für Betriebe.">
 <meta name="theme-color" content="#000000">
 <meta name="google-site-verification" content="2Xc9FJoD3Dd3Qo2G-wvCAPTXVViYQkbV0kGBxIPYL74">
 <link rel="icon" type="image/svg+xml" href="pix-logo.svg">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pixdesign.me/">
 <meta property="og:title" content="PIX Michael Pzillas">
-<meta property="og:description" content="PIX ist Michael Pzillas aus Frankfurt: Fotografie, Video, UX/UI und Werkzeuge, die für dich gebaut werden.">
+<meta property="og:description" content="PIX ist Michael Pzillas aus Frankfurt: Fotografie, Video, UX/UI und KI-Werkzeuge für Betriebe.">
 <meta property="og:image" content="https://pixdesign.me/img/vorschau.jpg">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
@@ -75,19 +75,21 @@ h3{font-weight:850;font-stretch:151%;line-height:1.08;font-size:clamp(22px,2.4vw
 <body>
 
 <style>
-.kopf{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px var(--rand);transition:transform .35s cubic-bezier(.7,0,.9,.6),background .3s}
+.kopf{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px var(--rand);transition:transform .16s ease-out,background .12s}
 .kopf.fest{background:#000}
 .kopf.weg{transform:translateY(-101%)}
 .kopf svg{width:clamp(120px,13vw,190px);height:auto}
 .kopf>a{padding:8px 0}
-.kopf nav{display:flex;gap:26px;font-size:18px}
-.kopf nav a{padding:10px 0;text-decoration:none;white-space:nowrap;font-weight:300;font-stretch:70%;transition:font-stretch .38s cubic-bezier(.6,0,.9,.5),font-weight .38s cubic-bezier(.6,0,.9,.5)}
+.kopf nav{display:flex;gap:12px;font-size:14px;letter-spacing:.02em;text-transform:uppercase}
+.kopf nav a{display:grid;justify-items:center;padding:12px 0;text-decoration:none;white-space:nowrap;font-weight:500;font-stretch:100%;transition:font-stretch .12s ease-out,font-weight .12s ease-out}
+.kopf nav a::after{content:attr(data-t);height:0;overflow:hidden;visibility:hidden;font-weight:850;font-stretch:151%}
 .kopf nav a:hover,.kopf nav a:focus-visible,.kopf nav a[aria-current]{font-weight:850;font-stretch:151%}
-.menue{display:none;min-height:44px;padding:0 4px;background:none;border:0;color:#fff;font:600 18px 'Google Sans Flex',Arial,sans-serif}
+.menue{display:none;min-height:44px;padding:0 4px;background:none;border:0;color:#fff;font:600 15px 'Google Sans Flex',Arial,sans-serif;letter-spacing:.02em;text-transform:uppercase}
 @media(max-width:820px){
   .menue{display:block}
-  .kopf nav{position:fixed;inset:0;height:100vh;height:100svh;background:#000;flex-direction:column;justify-content:center;gap:4px;padding:var(--rand);font-size:clamp(28px,8.8vw,46px);line-height:1.1;clip-path:circle(0 at calc(100% - 48px) 40px);visibility:hidden;transition:clip-path .45s cubic-bezier(.7,0,.9,.5),visibility 0s .45s}
-  .offen nav{clip-path:circle(150% at calc(100% - 48px) 40px);visibility:visible;transition:clip-path .45s cubic-bezier(.7,0,.9,.5)}
+  .kopf nav{position:fixed;inset:0;height:100vh;height:100svh;background:#000;flex-direction:column;justify-content:center;gap:4px;padding:var(--rand);font-size:clamp(24px,7vw,38px);line-height:1.1;clip-path:circle(0 at calc(100% - 48px) 40px);visibility:hidden;transition:clip-path .2s ease-out,visibility 0s .2s}
+  .kopf nav a{justify-items:start}
+  .offen nav{clip-path:circle(150% at calc(100% - 48px) 40px);visibility:visible;transition:clip-path .22s ease-out}
   .kopf>a,.menue{position:relative;z-index:1}
 }
 .blende{position:fixed;inset:0;z-index:40;background:var(--blau);clip-path:circle(0 at 50% 50%);pointer-events:none}
@@ -96,11 +98,10 @@ h3{font-weight:850;font-stretch:151%;line-height:1.08;font-size:clamp(22px,2.4vw
   <a href="#start" aria-label="PIX, zur Startseite"><svg viewBox="0 0 1043 209" fill="currentColor" aria-hidden="true"><use href="#pix"/></svg></a>
   <button class="menue" id="menue" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
   <nav id="nav" aria-label="Hauptmenü">
-    <a href="#fotografie">Fotografie</a>
-    <a href="#filme">Video</a>
-    <a href="#uxui">UX/UI</a>
-    <a href="#gebaut">Für dich gebaut</a>
-    <a href="#kontakt">Kontakt</a>
+    <a href="#uxui" data-t="Design">Design</a>
+    <a href="#fotografie" data-t="Fotos">Fotos</a>
+    <a href="#filme" data-t="Videos">Videos</a>
+    <a href="#kontakt" data-t="Kontakt">Kontakt</a>
   </nav>
 </header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -121,7 +122,7 @@ h3{font-weight:850;font-stretch:151%;line-height:1.08;font-size:clamp(22px,2.4vw
 </style>
 <section class="film" id="start" aria-label="Film">
   <canvas role="img" aria-label="Animation: Bright shots. Smooth cuts. Crispy pixels."></canvas>
-  <img src="img/foto-10.jpg" alt=""><img src="img/foto-5.jpg" alt=""><img src="img/bzm.jpg" alt=""><img src="img/tososto.jpg" alt=""><video src="img/bzm.mp4" muted playsinline loop preload="auto"></video>
+  <img src="img/foto-10.jpg" alt=""><img src="img/foto-5.jpg" alt=""><img src="img/bzm.jpg" alt=""><img src="img/projekte/tososto-1.jpg" alt=""><video src="img/bzm.mp4" muted playsinline loop preload="auto"></video>
   <div aria-hidden="true">Bright shots.</div>
   <div aria-hidden="true">Smooth cuts<span style="color:var(--rot)">.</span></div>
   <div aria-hidden="true">Smooth cuts<span style="color:var(--rot)">.</span></div>
@@ -206,19 +207,19 @@ h3{font-weight:850;font-stretch:151%;line-height:1.08;font-size:clamp(22px,2.4vw
       <div><h3>BZM-Thiel electronics</h3><p class="text">Imagefilm über eine Elektronikfertigung in Berlin.</p><a href="https://www.youtube.com/watch?v=Z-kWDh_jrPg" data-film="https://www.youtube-nocookie.com/embed/Z-kWDh_jrPg?autoplay=1&amp;rel=0" data-titel="BZM-Thiel electronics">Film ansehen <svg viewBox="0 0 56 56" fill="#f00" aria-hidden="true"><use href="#weiter"/></svg></a></div>
     </article>
     <div class="kante"></div>
-    <article>
-      <svg viewBox="0 0 400 300" aria-hidden="true"><circle cx="200" cy="106" r="82" fill="#f00"/><path d="M200 74 290 190H110Z" fill="#fff"/><path d="M0 190H400V206H0ZM0 222H400V238H0ZM0 254H400V270H0ZM0 286H400V300H0Z" fill="#fff"/><path d="M300 176h44l-10 14h-24Z" fill="#f00"/></svg>
-      <div><h3>Endstation Teneriffa</h3><p class="text">Reportage über Menschen, die vor Konflikten und Armut aus Westafrika auf die Urlaubsinsel fliehen.</p><a href="https://www.youtube.com/watch?v=2CHtMHNRb48" data-film="https://www.youtube-nocookie.com/embed/2CHtMHNRb48?autoplay=1&amp;rel=0" data-titel="Endstation Teneriffa">Film ansehen <svg viewBox="0 0 56 56" fill="#f00" aria-hidden="true"><use href="#weiter"/></svg></a></div>
+    <article class="film-bild">
+      <img class="voll" src="img/teneriffa.jpg" alt="Mann mit Maske vor Zelten in einem Camp" style="object-position:62% 50%" loading="lazy">
+      <div><h3>Endstation Teneriffa</h3><p class="text">Reportage über Menschen, die vor Konflikten und Armut aus Westafrika auf die Urlaubsinsel fliehen.</p><a href="https://www.youtube.com/watch?v=TZHdM6rKTZI" data-film="https://www.youtube-nocookie.com/embed/TZHdM6rKTZI?autoplay=1&amp;rel=0" data-titel="Endstation Teneriffa">Film ansehen <svg viewBox="0 0 56 56" fill="#f00" aria-hidden="true"><use href="#weiter"/></svg></a></div>
     </article>
     <div class="kante"></div>
-    <article>
-      <svg viewBox="0 0 400 300" aria-hidden="true"><rect x="90" y="50" width="130" height="130" fill="#f00"/><rect x="135" y="85" width="130" height="130" stroke="#fff" stroke-width="10"/><rect x="180" y="120" width="130" height="130" fill="none" stroke="#fff" stroke-width="10"/><path d="M40 80V30H90M310 30h50v50M360 220v50h-50M90 270H40v-50" fill="none" stroke="#fff" stroke-width="10"/></svg>
+    <article class="film-bild">
+      <img class="voll" src="img/augmented.jpg" alt="Logo von augmented spaces zwischen weißen Lichtsplittern" loading="lazy">
       <div><h3>Augmented Spaces</h3><p class="text">Ein Kollektiv aus Künstlern und Performern holt Kunstwerke in die Augmented Reality.</p><a href="https://vimeo.com/636544067" data-film="https://player.vimeo.com/video/636544067?autoplay=1&amp;dnt=1" data-titel="Augmented Spaces">Film ansehen <svg viewBox="0 0 56 56" fill="#f00" aria-hidden="true"><use href="#weiter"/></svg></a></div>
     </article>
     <div class="kante"></div>
-    <article>
-      <svg viewBox="0 0 400 300" aria-hidden="true"><rect x="65" y="39" width="270" height="178" fill="none" stroke="#fff" stroke-width="10"/><circle cx="200" cy="96" r="34" fill="#f00"/><path d="M136 212a64 64 0 0 1 128 0Z" fill="#f00"/><path d="M20 238H380V262H20Z" fill="#fff"/><path d="M80 56h44v10H80ZM80 76h28v10H80ZM80 96h50v10H80ZM282 56h36v10h-36ZM296 76h22v10h-22Z" fill="#fff"/></svg>
-      <div><h3>Ein Tag mit ITler Evgenij</h3><p class="text">Recruiting-Kampagne für Telroth: einen Tag lang mit IT-Spezialisten, Azubis und Vertrieb unterwegs.</p><a href="https://www.pzillas.com/">Auf pzillas.com ansehen <svg viewBox="0 0 56 56" fill="#f00" aria-hidden="true"><use href="#weiter"/></svg></a></div>
+    <article class="film-bild">
+      <img class="voll" src="img/telroth.jpg" style="object-position:32% 50%" alt="Mann mit Brille und Kappe im Büro vor einer bemalten Glaswand" loading="lazy">
+      <div><h3>Ein Tag mit ITler Evgenij</h3><p class="text">Recruiting-Kampagne für Telroth: einen Tag lang mit IT-Spezialisten, Azubis und Vertrieb unterwegs.</p><a href="https://www.youtube.com/watch?v=CEKRLxDiFQU" data-film="https://www.youtube-nocookie.com/embed/CEKRLxDiFQU?autoplay=1&amp;rel=0&amp;start=7" data-titel="Ein Tag mit ITler Evgenij">Film ansehen <svg viewBox="0 0 56 56" fill="#f00" aria-hidden="true"><use href="#weiter"/></svg></a></div>
     </article>
   </div>
 </section>
@@ -238,31 +239,53 @@ h3{font-weight:850;font-stretch:151%;line-height:1.08;font-size:clamp(22px,2.4vw
 .projekte a:hover .knopf svg{transform:translateX(6px)}
 @media(max-width:700px){.projekte{grid-template-columns:1fr}.projekte a:nth-child(odd):not(.haupt){margin-top:0}.projekte .haupt figure{aspect-ratio:4/3}.projekte .haupt div{grid-template-columns:1fr;justify-items:start}}
 </style>
+<style>
+.projekte{padding-bottom:clamp(56px,6.4vw,110px)}
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(40px,4.6vw,80px) var(--rand);padding-bottom:var(--luft)}
+.stories button{display:grid;gap:6px;align-content:start;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.stories figure{position:relative;margin:0 0 14px;aspect-ratio:4/5;overflow:hidden;background:#111}
+.stories img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.7,0,.9,.6)}
+.stories button:hover img{transform:scale(1.05)}
+.stories canvas{position:absolute;inset:0;width:100%;height:100%}
+.stories figure::after{content:"";position:absolute;inset:0 0 auto;height:72px;background:linear-gradient(rgb(0 0 0/.55),transparent)}
+.stories i{position:absolute;z-index:1;inset:14px 14px auto;display:flex;gap:6px}
+.stories i b{flex:1;height:4px;background:rgb(255 255 255/.55)}.stories i b:first-child{background:var(--gruen)}
+.stories strong{font-weight:850;font-stretch:151%;font-size:clamp(17px,2vw,32px);line-height:1.1}
+@media(max-width:700px){.stories{grid-template-columns:1fr 1fr;gap:36px 12px}.stories strong{font-stretch:120%}.stories span{font-size:16px;line-height:1.35}}
+.story{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.story::backdrop{background:#000}
+.story[open]{display:grid;grid-template-rows:auto auto 1fr auto}
+.story .balken{display:flex;gap:6px;padding:14px var(--rand) 0}
+.story .balken span{flex:1;height:4px;background:#4a4a4a}.story .balken b{display:block;height:100%;background:var(--gruen);transform:scaleX(0);transform-origin:0 0}
+.story header{display:flex;align-items:center;gap:0 24px;padding:8px var(--rand)}
+.story h2{flex:1;font-weight:1000;font-stretch:151%;font-size:clamp(19px,2.6vw,42px);line-height:1.05}
+.story header button{position:relative;z-index:3;min-height:44px;padding:0;background:none;border:0;color:#fff;font:600 17px 'Google Sans Flex',Arial,sans-serif;cursor:pointer}
+.story .blick{position:relative;min-height:0;perspective:1400px;overflow:hidden}
+.story .blick div{position:absolute;inset:0;overflow:hidden}
+.story .blick img{position:absolute;left:0;top:0;max-width:none;-webkit-user-drag:none}
+.story .unter{display:grid;gap:10px;justify-items:start;align-content:start;min-height:9.5em;padding:20px var(--rand) max(20px,env(safe-area-inset-bottom))}
+.story .unter p{font-weight:500;font-size:clamp(19px,2vw,32px);line-height:1.3;max-width:30em}
+.story .unter a{position:relative;z-index:3;display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:6px}
+.story .zone{position:absolute;z-index:2;top:64px;bottom:0;width:36%;padding:0 var(--rand);background:none;border:0;color:#fff;cursor:pointer;display:flex;align-items:center}
+.story .zone.vor{right:0;width:64%;justify-content:flex-end}.story .zone.rueck{left:0}
+.story .zone svg{width:34px;height:34px;opacity:0;transition:opacity .2s}
+.story .zone:focus-visible{outline-offset:-4px}.story .zone:focus-visible svg{opacity:1}
+@media(hover:hover){.story .zone:hover svg{opacity:1}.story .unter{min-height:7em}}
+</style>
 <section class="kapitel rand" id="uxui">
   <div class="zeile"><h2 class="gross" id="crispy" style="--n:11.64;--f:var(--gruen)"><span>Crispy&nbsp;</span><span>pix</span><span>els</span><i></i></h2></div>
-  <p class="text">Webseiten, Apps und Software, die man ohne Anleitung versteht.</p>
+  <p class="text">Webseiten, Apps und KI-Werkzeuge, die man ohne Anleitung versteht.</p>
 </section>
 <section class="projekte rand" aria-label="Projekte">
   <a class="haupt" href="https://expose.ae"><figure><img src="img/expose-web.jpg" alt="Startseite von exposé: ein Wohnraum mit eingezeichneten Änderungen"></figure><div><h3>exposé</h3><p class="text">Mein eigenes Produkt. Immobilienfotos bearbeiten, indem man einzeichnet, was anders werden soll.</p><span class="knopf">expose.ae öffnen <svg viewBox="0 0 56 56" fill="currentColor" aria-hidden="true"><use href="#weiter"/></svg></span></div></a>
-  <a href="https://www.pzillas.com/uxui/leasehub"><figure><img src="img/leasehub.jpg" alt="Leasehub: Vorgangsansicht einer Leasinganfrage"></figure><h3>Leasehub</h3><p>Software für Leasingverträge. Klare Oberfläche, automatisierte Abläufe, mehr Zeit für Kunden.</p></a>
-  <a href="https://www.pzillas.com/uxui/tososto"><figure><img src="img/tososto.jpg" alt="Tososto: Firmenprofil mit Leistungen"></figure><h3>Tososto</h3><p>Plattform, auf der Projektentwickler, Investoren und Baufirmen für nachhaltige Immobilien zusammenfinden.</p></a>
-  <a href="https://www.pzillas.com/uxui/600kids"><figure><img src="img/600kids.jpg" alt="600kids.org: Startseite der Hilfsorganisation"></figure><h3>600kids.org</h3><p>Webseite für eine Organisation, die Kinder in Myanmar unterstützt.</p></a>
-  <a href="https://www.pzillas.com/uxui"><figure><img src="img/techniker.jpg" alt="Techniker-App auf dem Tablet" style="object-position:50% 30%"></figure><h3>Techniker-App</h3><p>Erfasst Tätigkeiten und Zeiten und fertigt Berichte an, für einen Dienstleister in der Wassertechnik. Vorher lief das auf Papier.</p></a>
 </section>
-
-<style>
-.stimmen{padding-bottom:var(--luft);display:grid;gap:clamp(56px,7vw,120px)}
-.stimmen figure{margin:0;display:grid;gap:22px}
-.stimmen blockquote{margin:0;font-weight:500;font-size:clamp(20px,2vw,32px);line-height:1.34;text-wrap:pretty}
-.stimmen>figure blockquote{font-weight:850;font-stretch:151%;font-size:clamp(28px,5vw,86px);line-height:1.1;text-wrap:balance}
-.stimmen .zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:48px clamp(32px,6vw,110px)}
-</style>
-<section class="stimmen rand" aria-label="Kundenstimmen">
-  <figure><blockquote data-woerter>„Sehr schnell, sehr unkompliziert und sehr gut gestaltet.“</blockquote><figcaption>Sven, Salto Film UG</figcaption></figure>
-  <div class="zwei">
-    <figure><blockquote data-woerter>„Hat den Sachverhalt schnell verstanden (obwohl er ziemlich komplex ist) und dem Video einen sehr professionellen Anstrich gegeben.“</blockquote><figcaption>Manuela, CATHI Distribution GmbH</figcaption></figure>
-    <figure><blockquote data-woerter>„Die Anforderungen wurden sogar übertroffen. Die Kommunikation und Zusammenarbeit war zu jedem Zeitpunkt optimal.“</blockquote><figcaption>Joelina, SlidePresenter GmbH</figcaption></figure>
-  </div>
+<section class="stories rand" aria-label="Weitere Projekte">
+  <button type="button" data-story="leasehub"><figure><img src="img/projekte/leasehub-1.jpg" alt="" style="object-position:0 0" loading="lazy"><i aria-hidden="true"><b></b><b></b><b></b></i></figure><strong>Leasehub</strong><span>Software für Leasingverträge</span></button>
+  <button type="button" data-story="tososto"><figure><img src="img/projekte/tososto-1.jpg" alt="" style="object-position:50% 0" loading="lazy"><i aria-hidden="true"><b></b><b></b><b></b></i></figure><strong>Tososto</strong><span>Plattform für nachhaltiges Bauen</span></button>
+  <button type="button" data-story="600kids"><figure><img src="img/projekte/600kids-1.jpg" alt="" style="object-position:18% 50%" loading="lazy"><i aria-hidden="true"><b></b><b></b><b></b></i></figure><strong>600kids</strong><span>Webseite für eine Hilfsorganisation</span></button>
+  <button type="button" data-story="wassertechnik"><figure><img src="img/projekte/wassertechnik-2.jpg" alt="" style="object-position:50% 0" loading="lazy"><i aria-hidden="true"><b></b><b></b><b></b></i></figure><strong>Techniker-App</strong><span>Einsätze planen, Berichte schreiben</span></button>
+  <button type="button" data-story="crewting"><figure><img src="img/projekte/crewting-2.jpg" alt="" style="object-position:62% 50%" loading="lazy"><i aria-hidden="true"><b></b><b></b><b></b></i></figure><strong>Crewting</strong><span>App für Teams, die sich selten sehen</span></button>
+  <button type="button" data-story="pms-manager"><figure><img src="img/projekte/pms-manager-1.jpg" alt="" style="object-position:62% 20%" loading="lazy"><i aria-hidden="true"><b></b><b></b><b></b></i></figure><strong>PMS Manager</strong><span>Server und Skripte verwalten</span></button>
 </section>
 
 <style>
@@ -292,14 +315,14 @@ h3{font-weight:850;font-stretch:151%;line-height:1.08;font-size:clamp(22px,2.4vw
 .schritte h3{margin-bottom:12px}
 .schritte p{max-width:24em}
 </style>
-<section class="szene licht" id="gebaut">
+<section class="szene licht" id="ki">
   <div class="buehne"><b style="background:#80ff00"></b><b style="background:#f00"></b><b style="background:#1400ff"></b>
-    <div class="zeile"><h2 class="gross" style="--n:14.45"><span>Für dich</span> <span>gebaut<i style="--f:#1400ff"></i><i style="--f:#f00"></i><i style="--f:#80ff00"></i></span></h2></div>
+    <div class="zeile"><h2 class="gross" style="--n:14.98"><span>Was nervt</span> <span>euch?</span></h2></div>
   </div>
 </section>
 <section class="nervt rand">
-  <h3>Was nervt euch jede Woche?</h3>
-  <div><p class="text">Berichte abtippen, Angebote schreiben, Unterlagen sortieren. Ich schaue mir an, wie ihr arbeitet, und baue euch ein Werkzeug, das euch das abnimmt.</p><p>Im Hintergrund arbeitet oft KI. Wo eure Daten liegen, klären wir, bevor es losgeht.</p><a class="knopf" href="#kontakt">Erzähl mir von deinem Betrieb <svg viewBox="0 0 56 56" fill="currentColor" aria-hidden="true"><use href="#weiter"/></svg></a></div>
+  <h3>KI, die euch Arbeit abnimmt</h3>
+  <div><p class="text">Berichte abtippen, Angebote schreiben, Unterlagen sortieren. Ich schaue mir an, wie ihr arbeitet, und baue euch ein Werkzeug, das euch das abnimmt.</p><p>Wo eure Daten liegen, klären wir, bevor es losgeht.</p><a class="knopf" href="#kontakt">Erzähl mir von deinem Betrieb <svg viewBox="0 0 56 56" fill="currentColor" aria-hidden="true"><use href="#weiter"/></svg></a></div>
 </section>
 <section class="szene demo" aria-label="Beispiel Einsatzbericht">
   <div class="buehne">
@@ -311,6 +334,21 @@ h3{font-weight:850;font-stretch:151%;line-height:1.08;font-size:clamp(22px,2.4vw
   <div data-form><svg viewBox="0 0 56 56" fill="#1400ff" aria-hidden="true"><path fill-rule="evenodd" d="M0 0H56V56H0ZM28 0A28 28 0 1 0 28 56A28 28 0 1 0 28 0Z"/></svg><h3>Zuschauen</h3><p>Ich bin einen halben Tag bei euch im Betrieb. Danach wisst ihr, was sich lohnt. Und was nicht.</p></div>
   <div data-form><svg viewBox="0 0 56 56" fill="#f00" aria-hidden="true"><use href="#weiter"/></svg><h3>Ausprobieren</h3><p>Ein Prototyp für ein einziges Problem, zum Festpreis. Ihr testet ihn im Alltag.</p></div>
   <div data-form><svg viewBox="0 0 56 56" fill="#80ff00" aria-hidden="true"><path d="M4 0H20V56H4ZM36 0H52V56H36Z"/></svg><h3>Einführen</h3><p>Ich baue es fertig und zeige es eurem Team. So einfach, dass es jeder benutzt.</p></div>
+</section>
+
+<style>
+.stimmen{padding-bottom:var(--luft);display:grid;gap:clamp(56px,7vw,120px)}
+.stimmen figure{margin:0;display:grid;gap:22px}
+.stimmen blockquote{margin:0;font-weight:500;font-size:clamp(20px,2vw,32px);line-height:1.34;text-wrap:pretty}
+.stimmen>figure blockquote{font-weight:850;font-stretch:151%;font-size:clamp(28px,5vw,86px);line-height:1.1;text-wrap:balance}
+.stimmen .zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:48px clamp(32px,6vw,110px)}
+</style>
+<section class="stimmen rand" aria-label="Kundenstimmen">
+  <figure><blockquote data-woerter>„Sehr schnell, sehr unkompliziert und sehr gut gestaltet.“</blockquote><figcaption>Sven, Salto Film UG</figcaption></figure>
+  <div class="zwei">
+    <figure><blockquote data-woerter>„Hat den Sachverhalt schnell verstanden (obwohl er ziemlich komplex ist) und dem Video einen sehr professionellen Anstrich gegeben.“</blockquote><figcaption>Manuela, CATHI Distribution GmbH</figcaption></figure>
+    <figure><blockquote data-woerter>„Die Anforderungen wurden sogar übertroffen. Die Kommunikation und Zusammenarbeit war zu jedem Zeitpunkt optimal.“</blockquote><figcaption>Joelina, SlidePresenter GmbH</figcaption></figure>
+  </div>
 </section>
 </main>
 
@@ -376,7 +414,7 @@ h3{font-weight:850;font-stretch:151%;line-height:1.08;font-size:clamp(22px,2.4vw
   </div>
   <figure class="quer" data-maske="kreis" style="margin-inline:calc(var(--rand)*-1)"><img src="img/foto-22.jpg" alt="Zwei Frauen mit Sonnenbrillen vor einem Geschäft, Passanten laufen vorbei" loading="lazy"></figure>
 </section>
-<section class="ende"><a class="mehr rand" style="width:100%" href="#filme">Weiter zu Video <svg viewBox="0 0 56 56" fill="#f00" aria-hidden="true"><use href="#weiter"/></svg></a></section>
+<section class="ende"><a class="mehr rand" style="width:100%" href="#filme">Weiter zu Videos <svg viewBox="0 0 56 56" fill="#f00" aria-hidden="true"><use href="#weiter"/></svg></a></section>
 </main>
 
 <!-- ============ VIDEO ============ -->
@@ -413,19 +451,30 @@ h3{font-weight:850;font-stretch:151%;line-height:1.08;font-size:clamp(22px,2.4vw
   <div class="buehne"><div class="wort"><h2>BZM-Thiel electronics</h2><p class="text">Imagefilm über eine Elektronikfertigung in Berlin, im Auftrag von United Media. Dreh, Schnitt und Animation. 2:09 Minuten.</p><a class="hin" href="https://www.youtube.com/watch?v=Z-kWDh_jrPg" data-film="https://www.youtube-nocookie.com/embed/Z-kWDh_jrPg?autoplay=1&amp;rel=0" data-titel="BZM-Thiel electronics">Ganzen Film ansehen <svg viewBox="0 0 56 56" fill="#f00" aria-hidden="true"><use href="#weiter"/></svg></a></div></div>
 </section>
 <section class="werk rand">
-  <figure data-maske="weiter"><a href="https://www.youtube.com/watch?v=2CHtMHNRb48" data-film="https://www.youtube-nocookie.com/embed/2CHtMHNRb48?autoplay=1&amp;rel=0" data-titel="Endstation Teneriffa" aria-label="Film ansehen"><img src="img/teneriffa.jpg" alt="Zwei Frauen mit Masken sprechen in einem Zelt"><svg class="play" viewBox="0 0 56 56" fill="#fff" aria-hidden="true"><path d="M10 0 56 28 10 56Z"/></svg></a></figure>
-  <div><h2>Endstation Teneriffa</h2><p class="text">Reportage über Menschen, die vor Konflikten und Armut aus Westafrika auf die Urlaubsinsel fliehen. 6:17 Minuten.</p><a class="hin" href="https://www.youtube.com/watch?v=2CHtMHNRb48" data-film="https://www.youtube-nocookie.com/embed/2CHtMHNRb48?autoplay=1&amp;rel=0" data-titel="Endstation Teneriffa">Film ansehen <svg viewBox="0 0 56 56" fill="#f00" aria-hidden="true"><use href="#weiter"/></svg></a></div>
+  <figure data-maske="weiter"><a href="https://www.youtube.com/watch?v=TZHdM6rKTZI" data-film="https://www.youtube-nocookie.com/embed/TZHdM6rKTZI?autoplay=1&amp;rel=0" data-titel="Endstation Teneriffa" aria-label="Film ansehen"><img src="img/teneriffa.jpg" alt="Mann mit Maske vor Zelten in einem Camp"><svg class="play" viewBox="0 0 56 56" fill="#fff" aria-hidden="true"><path d="M10 0 56 28 10 56Z"/></svg></a></figure>
+  <div><h2>Endstation Teneriffa</h2><p class="text">Reportage über Menschen, die vor Konflikten und Armut aus Westafrika auf die Urlaubsinsel fliehen. 6:17 Minuten.</p><a class="hin" href="https://www.youtube.com/watch?v=TZHdM6rKTZI" data-film="https://www.youtube-nocookie.com/embed/TZHdM6rKTZI?autoplay=1&amp;rel=0" data-titel="Endstation Teneriffa">Film ansehen <svg viewBox="0 0 56 56" fill="#f00" aria-hidden="true"><use href="#weiter"/></svg></a></div>
 </section>
 <section class="werk zweitens rand">
   <figure data-maske="kreis"><a href="https://vimeo.com/636544067" data-film="https://player.vimeo.com/video/636544067?autoplay=1&amp;dnt=1" data-titel="Augmented Spaces" aria-label="Film ansehen"><img src="img/augmented.jpg" alt="Logo von augmented spaces zwischen weißen Lichtsplittern"><svg class="play" viewBox="0 0 56 56" fill="#fff" aria-hidden="true"><path d="M10 0 56 28 10 56Z"/></svg></a></figure>
   <div><h2>Augmented Spaces</h2><p class="text">Ein Kollektiv aus Künstlern und Performern holt Kunstwerke in die Augmented Reality. 15:07 Minuten.</p><a class="hin" href="https://vimeo.com/636544067" data-film="https://player.vimeo.com/video/636544067?autoplay=1&amp;dnt=1" data-titel="Augmented Spaces">Film ansehen <svg viewBox="0 0 56 56" fill="#f00" aria-hidden="true"><use href="#weiter"/></svg></a></div>
 </section>
 <section class="werk rand">
-  <figure data-maske="pause"><svg style="object-fit:contain" viewBox="0 0 400 300" aria-hidden="true"><rect x="65" y="39" width="270" height="178" fill="none" stroke="#fff" stroke-width="10"/><circle cx="200" cy="96" r="34" fill="#f00"/><path d="M136 212a64 64 0 0 1 128 0Z" fill="#f00"/><path d="M20 238H380V262H20Z" fill="#fff"/><path d="M80 56h44v10H80ZM80 76h28v10H80ZM80 96h50v10H80ZM282 56h36v10h-36ZM296 76h22v10h-22Z" fill="#fff"/></svg></figure>
-  <div><h2>Ein Tag mit ITler Evgenij</h2><p class="text">Recruiting-Kampagne für Telroth: einen Tag lang mit IT-Spezialisten, Azubis und Vertrieb unterwegs.</p><a class="hin" href="https://www.pzillas.com/">Auf pzillas.com ansehen <svg viewBox="0 0 56 56" fill="#f00" aria-hidden="true"><use href="#weiter"/></svg></a></div>
+  <figure data-maske="pause"><a href="https://www.youtube.com/watch?v=CEKRLxDiFQU" data-film="https://www.youtube-nocookie.com/embed/CEKRLxDiFQU?autoplay=1&amp;rel=0&amp;start=7" data-titel="Ein Tag mit ITler Evgenij" aria-label="Film ansehen"><img src="img/telroth.jpg" alt="Mann mit Brille und Kappe im Büro vor einer bemalten Glaswand"><svg class="play" viewBox="0 0 56 56" fill="#fff" aria-hidden="true"><path d="M10 0 56 28 10 56Z"/></svg></a></figure>
+  <div><h2>Ein Tag mit ITler Evgenij</h2><p class="text">Recruiting-Kampagne für Telroth: einen Tag lang mit IT-Spezialisten, Azubis und Vertrieb unterwegs. 3:42 Minuten.</p><a class="hin" href="https://www.youtube.com/watch?v=CEKRLxDiFQU" data-film="https://www.youtube-nocookie.com/embed/CEKRLxDiFQU?autoplay=1&amp;rel=0&amp;start=7" data-titel="Ein Tag mit ITler Evgenij">Film ansehen <svg viewBox="0 0 56 56" fill="#f00" aria-hidden="true"><use href="#weiter"/></svg></a></div>
 </section>
-<section class="ende"><a class="mehr rand" style="width:100%" href="#uxui">Weiter zu UX/UI <svg viewBox="0 0 56 56" fill="#80ff00" aria-hidden="true"><use href="#weiter"/></svg></a></section>
+<section class="ende"><a class="mehr rand" style="width:100%" href="#uxui">Weiter zu Design <svg viewBox="0 0 56 56" fill="#80ff00" aria-hidden="true"><use href="#weiter"/></svg></a></section>
 </div>
+</main>
+
+<!-- ============ IMPRESSUM ============ -->
+<main id="seite-impressum" hidden>
+<style>.recht{padding-block:clamp(140px,16vw,260px) var(--luft);display:grid;gap:40px}.recht h1{font-weight:1000;font-stretch:151%;font-size:clamp(34px,6.4vw,110px);line-height:1}.recht h2{font-size:20px;font-weight:750;margin-bottom:8px}.recht a{text-underline-offset:5px}</style>
+<section class="recht rand">
+  <h1>Impressum</h1>
+  <div><h2>Angaben gemäß § 5 DDG</h2><p>Michael Pzillas<br>Lahnstraße 96<br>60326 Frankfurt am Main</p></div>
+  <div><h2>Kontakt</h2><p>Telefon: <a href="tel:+4915906401995">0159 06401995</a><br>E-Mail: <a href="mailto:pzillas2@gmail.com">pzillas2@gmail.com</a></p></div>
+  <div><h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2><p>Michael Pzillas, Anschrift wie oben</p></div>
+</section>
 </main>
 
 <style>
@@ -442,7 +491,7 @@ footer .fuss a{padding:10px 0;text-decoration:none}footer .fuss a:hover{text-dec
   <div class="zeile"><h2 class="gross" data-dock style="--n:15.75"><span>Was hast</span> <span>du vor?</span></h2></div>
   <div class="post"><a href="mailto:pzillas2@gmail.com">pzillas2@gmail.com</a><button class="knopf" id="kopie" type="button">Adresse kopieren</button></div>
   <svg class="logo" id="logo" viewBox="0 0 1043 209" fill="#fff" role="img" aria-label="PIX"><path fill-rule="evenodd" d="M60 208H0V0H298.2C366.6 0 480-2 480 70.5 480 143 363.7 141 298.2 141H60ZM60 101V40H298.2C332.6 41.2 420 38 420 70.5 420 103 335.9 102.2 298.2 101Z"/><path d="M527 0V208H467V0Z"/><path fill-rule="evenodd" d="M1043 0 834.8 104 1043 208H929.4L778 132.4 626.6 208H513L721.2 104 513 0H626.6L778 75.6 929.4 0Z"/></svg>
-  <div class="fuss"><span>Michael Pzillas, Frankfurt am Main</span><div><a href="https://vimeo.com/pzillas">Vimeo</a><a href="https://www.youtube.com/channel/UCG7A7KcwGf2p72k74aZY7Hg">YouTube</a><a href="https://www.instagram.com/michazillas/">Instagram</a><a href="https://www.pzillas.com/impressum">Impressum</a></div></div>
+  <div class="fuss"><span>Michael Pzillas, Frankfurt am Main</span><div><a href="https://vimeo.com/pzillas">Vimeo</a><a href="https://www.youtube.com/channel/UCG7A7KcwGf2p72k74aZY7Hg">YouTube</a><a href="https://www.instagram.com/michazillas/">Instagram</a><a href="#impressum">Impressum</a></div></div>
 </footer>
 <style>
 .kino{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff}
@@ -452,8 +501,17 @@ footer .fuss a{padding:10px 0;text-decoration:none}footer .fuss a:hover{text-dec
 .kino button{position:absolute;top:12px;right:var(--rand);min-height:44px;padding:0;background:none;border:0;color:#fff;font:600 18px 'Google Sans Flex',Arial,sans-serif;cursor:pointer}
 </style>
 <dialog class="kino" id="kino" aria-label="Film"><button type="button" autofocus>Schließen</button></dialog>
+<dialog class="story" id="story" aria-label="Projekt">
+  <div class="balken" aria-hidden="true"></div>
+  <header><h2></h2><button type="button" class="halt">Pause</button><button type="button" class="weg" autofocus>Schließen</button></header>
+  <div class="blick"></div>
+  <div class="unter" aria-live="polite"><p></p><a hidden></a></div>
+  <button type="button" class="zone rueck" aria-label="Zurück"><svg viewBox="0 0 56 56" fill="#80ff00" style="transform:scaleX(-1)" aria-hidden="true"><use href="#weiter"/></svg></button>
+  <button type="button" class="zone vor" aria-label="Weiter"><svg viewBox="0 0 56 56" fill="#80ff00" aria-hidden="true"><use href="#weiter"/></svg></button>
+</dialog>
 <div class="blende" id="blende" aria-hidden="true"></div>
 <script src="film.js"></script>
 <script src="scroll.js"></script>
+<script src="story.js"></script>
 </body>
 </html>

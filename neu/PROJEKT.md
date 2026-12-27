@@ -11,8 +11,9 @@ Neubau der Webseite von Michael Pzillas mit dem PIX-Logo. Seit 27.12.2026 live a
 Michael schreibt kurz und auf Deutsch, ist UX-Designer und kein Programmierer. Antworten kurz halten, Ergebnisse als Bild oder Link zeigen.
 
 ## Ordner
-- `site/index.html`: alle Seiten in einer Datei (`start`, `#fotografie`, `#filme`), dazu die Styles
+- `site/index.html`: alle Seiten in einer Datei (`start`, `#fotografie`, `#filme`, `#impressum`), dazu die Styles
 - `site/scroll.js`: Seitenwechsel, Scroll-Szenen (`rein` = beim Hereinkommen, `fest` = stehende Bühne), Ease-Kurve `mag()`, Player
+- `site/story.js`: Webprojekte als Stories, drei Bilder je Projekt, Texte stehen oben in der Datei
 - `site/film.js`: 15-Sekunden-Startfilm auf Canvas
 - `site/img/`: Bilder und kurzer BZM-Clip ohne Ton
 - `canvas/`: Kopie der Entwürfe aus Claude Design (Startseiten A/B/C, Film, Standbilder)
@@ -21,21 +22,22 @@ Michael schreibt kurz und auf Deutsch, ist UX-Designer und kein Programmierer. A
 
 ## Gestaltung
 - Schrift: Google Sans Flex (variabel), liegt in `site/font/`, wird nicht von Google geladen. Überschriften meist ganz breit, der Breiteneffekt nur selten.
-- Schwarz ist immer die Grundfarbe. Farbe nur als Akzent, keine vollen Farbflächen: Foto Blau `#1400ff`, Video Rot `#ff0000`, Web Grün `#80ff00`, „Für dich gebaut“ alle drei.
+- Schwarz ist immer die Grundfarbe. Farbe nur als Akzent, keine vollen Farbflächen: Foto Blau `#1400ff`, Video Rot `#ff0000`, Design Grün `#80ff00`.
 - Viel Luft nach oben und unten, seitlich bis an die Ränder.
 - Bewegung „Magnet“: wird zum Ende schneller und dockt an. Ab und zu leichtes 3D, abhängig vom Scrollen.
-- Menü: inaktiv schmal und leicht, bei Hover und aktiv breit und fett, gleiche Schriftgröße.
+- Menü: Design, Fotos, Videos, Kontakt. Großbuchstaben, 14 px. Inaktiv normal, bei Hover und aktiv breit und fett, sehr schnelle Animation (0,12 s).
+- UX/UI und KI sind ein gemeinsamer Bereich (im Menü „Design“). Keine Detailseiten für Webprojekte, nur Stories.
+- Videos immer mit echtem Standbild, keine gezeichneten Icons.
 - Film: Text klein und einzeilig, Wichtiges in der Mitte. Slogan „Bright shots. Smooth cuts. Crispy pixels.“ endet ganz breit, drei RGB-Pixel als Punkt, kein Logo am Ende, kein springender Punkt.
 
 ## Videos
 - BZM-Thiel: https://www.youtube.com/watch?v=Z-kWDh_jrPg
-- Endstation Teneriffa: https://www.youtube.com/watch?v=2CHtMHNRb48
+- Endstation Teneriffa: https://www.youtube.com/watch?v=TZHdM6rKTZI
 - Augmented Spaces: https://vimeo.com/636544067
-- Telroth: noch kein öffentlicher Link
+- Telroth, Ein Tag mit ITler Evgenij: https://www.youtube.com/watch?v=CEKRLxDiFQU
 
 Der Player öffnet auf der eigenen Domain und in der Vercel-Vorschau direkt auf der Seite, in der Claude-Vorschau den Link.
 
 ## Als Nächstes
-- Unterseite UX/UI mit expose.ae als Hauptprojekt
-- Telroth-Film einbinden
-- Vor dem Livegang: Impressum und Datenschutz auf die neue Seite holen, Projektlinks prüfen, die noch auf die alte Seite zeigen, dann pzillas.com auf Vercel umstellen
+- Datenschutzerklärung
+- pzillas.com bei Squarespace auf Vercel zeigen lassen (die Domain ist dort registriert, bezahlt bis 11. März 2027), danach die Squarespace-Webseite kündigen
