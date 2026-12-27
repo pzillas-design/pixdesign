@@ -1,4 +1,4 @@
-> **Dieser Zweig (`pzillas-neu`) enthält die neue Webseite pzillas.com in `neu/`. Zuerst `neu/PROJEKT.md` lesen. Alles unter dieser Zeile gilt für den alten PIX-Chat auf `main`.**
+> **`main` zeigt jetzt die neue Webseite in `neu/`. Zuerst `neu/PROJEKT.md` lesen. Alles unter dieser Zeile gilt für den alten PIX-Chat (geparkt, Zweig `pix-chat-alt`).**
 
 # PIX Website — Agent Guide
 

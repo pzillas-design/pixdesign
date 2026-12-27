@@ -1,12 +1,12 @@
 # pzillas.com – neue Webseite
 
-Neubau der Webseite von Michael Pzillas mit dem PIX-Logo. Der PIX-KI-Chat (`main`, pixdesign.me) ist geparkt und bleibt unberührt.
+Neubau der Webseite von Michael Pzillas mit dem PIX-Logo. Seit 27.12.2026 live auf pixdesign.me. Der frühere PIX-KI-Chat ist geparkt, sein letzter Stand liegt im Zweig `pix-chat-alt`.
 
 ## Weiterarbeiten
-1. Zweig `pzillas-neu` öffnen. Die Webseite liegt in `neu/site/`, reines HTML, CSS und JavaScript, kein Build nötig.
-2. Ändern, dann `python3 neu/test/pruefen.py` laufen lassen und die Bilder in `neu/test/bilder/` ansehen.
-3. Zweig pushen. Vercel (Projekt `pixdesign`) baut daraus eine Vorschau.
-4. **Nicht nach `main` mergen**, solange Michael das nicht ausdrücklich will: `main` ist live auf pixdesign.me.
+1. Die Webseite liegt in `neu/site/`, reines HTML, CSS und JavaScript, kein Build nötig.
+2. In einem eigenen Zweig ändern, dann `python3 neu/test/pruefen.py` laufen lassen und die Bilder in `neu/test/bilder/` ansehen.
+3. Zweig pushen: Vercel (Projekt `pixdesign`) baut daraus eine Vorschau.
+4. **`main` ist live auf pixdesign.me.** Erst nach `main`, wenn Michael sein Okay gibt.
 
 Michael schreibt kurz und auf Deutsch, ist UX-Designer und kein Programmierer. Antworten kurz halten, Ergebnisse als Bild oder Link zeigen.
 
@@ -20,7 +20,7 @@ Michael schreibt kurz und auf Deutsch, ist UX-Designer und kein Programmierer. A
 - Weitere Fotos: `public/media/` im selben Repo
 
 ## Gestaltung
-- Schrift: Google Sans Flex (variabel). Überschriften meist ganz breit, der Breiteneffekt nur selten.
+- Schrift: Google Sans Flex (variabel), liegt in `site/font/`, wird nicht von Google geladen. Überschriften meist ganz breit, der Breiteneffekt nur selten.
 - Schwarz ist immer die Grundfarbe. Farbe nur als Akzent, keine vollen Farbflächen: Foto Blau `#1400ff`, Video Rot `#ff0000`, Web Grün `#80ff00`, „Für dich gebaut“ alle drei.
 - Viel Luft nach oben und unten, seitlich bis an die Ränder.
 - Bewegung „Magnet“: wird zum Ende schneller und dockt an. Ab und zu leichtes 3D, abhängig vom Scrollen.
