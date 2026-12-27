@@ -162,22 +162,17 @@ class Film {
     x.restore();
   }
 
-  /* Rot: die Pfeile öffnen den Schnitt */
+  /* Rot: der Schnitt geht in der Mitte auf, wie ein Spalt, und schließt sich wieder */
   video(x, t) {
     const { W, H } = this, u = W / 2, v = H / 2;
-    const teil = mag(seg(t, 6.2, 6.7)), los = seg(t, 7.35, 7.95), l = los * los * (3 - 2 * los), raus = io(seg(t, 8.5, 9.05));
-    const keil = (e) => { x.lineTo(e, 0); x.lineTo(e + H / 2, H / 2); x.lineTo(e, H); };
-    if (l > 0) {
-      const e = mix(-H * .75, W + 2, l), a = mix(-H * .75, W + 2, raus);
-      x.save(); x.beginPath(); x.moveTo(a, 0);
-      keil(e); x.lineTo(a, H); x.lineTo(a + H / 2, H / 2); x.closePath(); x.clip();
-      this.pic(x, 2, 1.25, mix(-.8, .8, seg(t, 7.35, 9.05)));
+    const teil = mag(seg(t, 6.2, 6.7)), fort = io(seg(t, 7.3, 7.6)), auf = io(seg(t, 7.4, 8)), zu = io(seg(t, 8.55, 9.05));
+    if (fort < 1) { this.form(x, 'weiter', 'weiter', 0, u, v, mix(H * .4, H * .15, teil) * (1 - fort), W * .2 * teil); this.voll(x, R); }
+    const h = H * auf * (1 - zu);
+    if (h > .5) {
+      x.save(); x.beginPath(); x.rect(0, v - h / 2, W, h); x.clip();
+      this.pic(x, 2, 1.16 - .06 * seg(t, 7.4, 9.05), 0);
       x.restore();
-      for (const [k, p] of [[e, l], [a, raus]]) if (p > 0 && p < 1) {
-        const b = H * .13; x.beginPath(); x.moveTo(k, 0); x.lineTo(k + b, 0); x.lineTo(k + b + H / 2, H / 2); x.lineTo(k + b, H); x.lineTo(k, H); x.lineTo(k + H / 2, H / 2); x.closePath(); x.fillStyle = R; x.fill();
-      }
     }
-    if (los < 1) { this.form(x, 'weiter', 'weiter', 0, u + l * W, v, mix(H * .4, H * .15, teil), W * .2 * teil); this.voll(x, R); }
   }
 
   /* Grün: Pause wird Tonspur, Tonspur wird Oberfläche */
@@ -253,13 +248,13 @@ class Film {
     a.style.fontWeight = mix(200, 800, io(pa));
     a.style.opacity = io(seg(t, 2.35, 2.75)) * (1 - wa);
     a.style.transform = 'translate(-50%,-50%)';
-    const pb = io(seg(t, 6.35, 6.8)), schnitt = Math.sin(Math.PI * io(seg(t, 6.95, 7.35))), geht = io(seg(t, 7.4, 7.65));
+    const pb = io(seg(t, 6.35, 6.8)), schnitt = Math.sin(Math.PI * io(seg(t, 6.95, 7.35))), auf = io(seg(t, 7.4, 8));
     [b, c].forEach((e, k) => {
       const g = Math.max(cw * mix(.029, .036, pb), 17);
       e.style.fontSize = g + 'px';
-      e.style.opacity = pb * (t < 7.7 ? 1 : 0);
+      e.style.opacity = pb * (1 - seg(t, 7.6, 7.85));
       e.style.clipPath = k ? 'inset(50% -5% -20% -5%)' : 'inset(-20% -5% 50% -5%)';
-      e.style.transform = 'translate(calc(-50% + ' + ((k ? -1 : 1) * schnitt * cw * .012 + (k ? 1 : 1) * geht * cw * .6) + 'px),-50%)';
+      e.style.transform = 'translate(calc(-50% + ' + ((k ? -1 : 1) * schnitt * cw * .012) + 'px),calc(-50% + ' + (k ? 1 : -1) * auf * this.ch / 2 + 'px))';
     });
   }
 }
