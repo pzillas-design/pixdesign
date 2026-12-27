@@ -25,7 +25,7 @@ Michael schreibt kurz und auf Deutsch, ist UX-Designer und kein Programmierer. A
 - Schwarz ist immer die Grundfarbe. Farbe nur als Akzent, keine vollen Farbflächen: Foto Blau `#1400ff`, Video Rot `#ff0000`, Design Grün `#80ff00`.
 - Viel Luft nach oben und unten, seitlich bis an die Ränder.
 - Bewegung „Magnet“: wird zum Ende schneller und dockt an. Ab und zu leichtes 3D, abhängig vom Scrollen.
-- Menü: Design, Fotos, Videos, Kontakt. Großbuchstaben, 14 px. Inaktiv normal, bei Hover und aktiv breit und fett, sehr schnelle Animation (0,12 s).
+- Menü: Design, Fotos, Videos, Kontakt. 17 px, normale Schreibweise. Inaktiv wie der Satz „Ich bin Michael“ (Breite 100, Stärke 500), bei Hover und aktiv breit und fett, sehr schnelle Animation (0,12 s).
 - UX/UI und KI sind ein gemeinsamer Bereich (im Menü „Design“). Keine Detailseiten für Webprojekte, nur Stories.
 - Videos immer mit echtem Standbild, keine gezeichneten Icons.
 - Film: Text klein und einzeilig, Wichtiges in der Mitte. Slogan „Bright shots. Smooth cuts. Crispy pixels.“ endet ganz breit, drei RGB-Pixel als Punkt, kein Logo am Ende, kein springender Punkt.
